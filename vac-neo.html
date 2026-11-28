@@ -278,7 +278,9 @@
         <circle class="pupil" cx="130" cy="104" r="9" fill="#2a1450"/>
         <!-- little o mouth: pssht -->
         <ellipse cx="100" cy="140" rx="9" ry="7" fill="#2a1450"/>
-        <text x="100" y="52" text-anchor="middle" font-family="Bungee, sans-serif" font-size="15" fill="#2a1450">NEO</text>
+        <!-- logos: Oddly mark + Leema L -->
+        <g transform="translate(82 58) scale(.12)" fill="none" stroke-width="20" stroke-linecap="round"><path stroke="#7B4FFF" d="M96.59 25.88A100 100 0 0 1 -96.59 25.88 M-96.59 -25.88A100 100 0 0 1 96.59 -25.88"/><path stroke="#2EE9A5" d="M-21.13 50.75A50 56 0 0 1 -21.13 -50.75 M21.13 -50.75A50 56 0 0 1 21.13 50.75"/></g>
+        <g transform="rotate(-6 117 58)" font-family="Bungee, sans-serif" font-size="30" text-anchor="middle"><text x="120" y="72" fill="#2a1450">L</text><text x="117" y="69" fill="#ff3d8b">L</text></g>
       </svg>
       <div class="price-tag">$899<small>(it's worth like $900)</small></div>
     </div>
@@ -485,6 +487,8 @@
   const DRAG = 0.55;              // air cushion drag (per second, small: it glides)
   const NOZ = 8;
   const INK = '#2a1450';
+  const ODDLY_OUTER = new Path2D('M96.59 25.88A100 100 0 0 1 -96.59 25.88 M-96.59 -25.88A100 100 0 0 1 96.59 -25.88');
+  const ODDLY_INNER = new Path2D('M-21.13 50.75A50 56 0 0 1 -21.13 -50.75 M21.13 -50.75A50 56 0 0 1 21.13 50.75');
 
   const elCrumbs = document.getElementById('cCrumbs');
   const elPuffs = document.getElementById('cPuffs');
@@ -690,6 +694,18 @@
       ctx.beginPath(); ctx.arc(ox + ex * 4 - bot.vx / sp * lag, -2 + ey * 4 - bot.vy / sp * lag, 4.5, 0, 7); ctx.fill();
     });
     ctx.fillStyle = INK; ctx.beginPath(); ctx.ellipse(0, 15, 4, 3, 0, 0, 7); ctx.fill();
+    // logos on the lid: Oddly mark + Leema L
+    ctx.save(); ctx.translate(-9, -20); ctx.scale(.052, .052);
+    ctx.lineWidth = 24; ctx.lineCap = 'round';
+    ctx.strokeStyle = '#7B4FFF'; ctx.stroke(ODDLY_OUTER);
+    ctx.strokeStyle = '#2EE9A5'; ctx.stroke(ODDLY_INNER);
+    ctx.restore();
+    ctx.save(); ctx.translate(8, -20); ctx.rotate(-0.1);
+    ctx.font = '13px Bungee, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '15px Bungee, sans-serif';
+    ctx.fillStyle = INK; ctx.fillText('L', 1.5, 2.5);
+    ctx.fillStyle = '#ff3d8b'; ctx.fillText('L', 0, 1);
+    ctx.restore();
     ctx.restore();
     // sparkles
     sparkles.forEach(s => { ctx.fillStyle = `rgba(255,210,63,${1 - s.t / .4})`; ctx.fillRect(s.x - 3, s.y - 3, 6, 6); });
