@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vac Neo · Leema × Oddly</title>
+<meta name="description" content="The Vac Neo: a robot vacuum propelled by cold air thrusters. Co-invented by Leema and the Oddly Roadster team. Built at the Oddly Terafab.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-128 -128 256 256%22><g fill=%22none%22 stroke-width=%2218%22 stroke-linecap=%22round%22><path stroke=%22%237B4FFF%22 d=%22M96.59 25.88A100 100 0 0 1 -96.59 25.88 M-96.59 -25.88A100 100 0 0 1 96.59 -25.88%22/><path stroke=%22%232EE9A5%22 d=%22M-21.13 50.75A50 56 0 0 1 -21.13 -50.75 M21.13 -50.75A50 56 0 0 1 21.13 50.75%22/></g></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Oddly, Inc. palette */
+    --bg: #080A14;
+    --bg2: #0D1020;
+    --panel: #12152B;
+    --panel2: #181C38;
+    --line: #242849;
+    --line2: #323865;
+    --text: #EDEDF7;
+    --muted: #9A9EC0;
+    --dim: #666B92;
+    --purple: #7B4FFF;
+    --mint: #2EE9A5;
+    --amber: #F5A623;
+    /* Leema accent */
+    --pink: #ff3d8b;
+    --frost: #bff6ff;
+    --display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+    --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    --body: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--body); font-size: 18px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  main { overflow-x: clip; }
+  a { color: inherit; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
+  .mono { font-family: var(--mono); }
+  .eyebrow { font-family: var(--mono); font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--amber); margin: 0 0 12px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.04; letter-spacing: -.01em; margin: 0; }
+  :focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; border-radius: 6px; }
+
+  /* ---------- top bar ---------- */
+  .topbar { position: sticky; top: 0; z-index: 20; background: rgba(8,10,20,.82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 64px; }
+  .collab { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .oddly-logo { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 1.28rem; letter-spacing: .01em; text-decoration: none; color: var(--text); }
+  .oddly-logo svg { width: 30px; height: 30px; flex: none; }
+  .oddly-logo .lt { display: flex; align-items: baseline; }
+  .oddly-logo small { font-family: var(--mono); font-weight: 500; font-size: .62rem; letter-spacing: .14em; color: var(--dim); margin-left: 1px; }
+  .x { font-family: var(--mono); color: var(--dim); font-size: .9rem; }
+  .leema-logo { font-family: 'Bungee', sans-serif; font-size: 1.3rem; color: var(--pink); text-decoration: none; text-shadow: 2px 2px 0 #2a1450; transform: rotate(-3deg); display: inline-block; }
+  .topnav { display: flex; gap: 22px; font-size: .95rem; color: var(--muted); }
+  .topnav a { text-decoration: none; }
+  .topnav a:hover { color: var(--text); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px;
+    font-family: var(--body); font-weight: 700; font-size: 1rem; text-decoration: none; cursor: pointer;
+    border: 1px solid transparent; transition: transform .15s, background .15s, border-color .15s;
+  }
+  .btn.primary { background: var(--mint); color: #04140d; }
+  .btn.primary:hover { transform: translateY(-2px); background: #5ff0bd; }
+  .btn.ghost { border-color: var(--line2); color: var(--text); background: transparent; }
+  .btn.ghost:hover { border-color: var(--mint); }
+
+  .pending { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--amber); border: 1px solid #f5a62355; padding: 5px 12px; border-radius: 999px; }
+  .pending::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); animation: blink 1.4s infinite; }
+  @keyframes blink { 50% { opacity: .2; } }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; padding: 72px 0 40px; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -20% -10% auto; height: 120%;
+    background: radial-gradient(60% 50% at 70% 40%, #7b4fff33, transparent 70%), radial-gradient(40% 40% at 20% 70%, #2ee9a522, transparent 70%);
+    pointer-events: none;
+  }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 32px; align-items: center; }
+  .hero h1 { font-size: clamp(56px, 9vw, 116px); margin: 14px 0 18px; }
+  .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--mint), var(--frost)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .lead { font-size: 1.3rem; color: var(--muted); max-width: 30ch; margin: 0 0 28px; }
+  .hero .lead b { color: var(--text); }
+  .hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero .fine { margin-top: 18px; font-size: .8rem; color: var(--dim); }
+
+  .hero-art { position: relative; aspect-ratio: 1; width: 100%; max-width: 480px; justify-self: center; }
+  .hero-art .ring { position: absolute; inset: 4%; border-radius: 50%; border: 1px dashed var(--line2); animation: spin 40s linear infinite; }
+  .hero-art .ring.r2 { inset: 16%; border-style: solid; border-color: var(--line); animation-duration: 26s; animation-direction: reverse; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hero-art svg.neo { position: absolute; inset: 18%; width: 64%; height: 64%; animation: hover 3.2s ease-in-out infinite; filter: drop-shadow(0 30px 30px #0008); }
+  @keyframes hover { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-14px) rotate(2deg); } }
+  .hero-art .puff { position: absolute; width: 60px; height: 60px; border-radius: 50%; background: radial-gradient(circle, #e8fdffcc, #bff6ff00 70%); opacity: 0; animation: puff 1.6s ease-out infinite; }
+  .hero-art .puff.p1 { left: 6%; top: 46%; --dx: -50px; --dy: 0px; }
+  .hero-art .puff.p2 { right: 6%; top: 46%; --dx: 50px; --dy: 0px; animation-delay: .8s; }
+  .hero-art .puff.p3 { left: 43%; bottom: 4%; --dx: 0px; --dy: 50px; animation-delay: .4s; }
+  .hero-art .puff.p4 { left: 18%; bottom: 16%; --dx: -36px; --dy: 36px; animation-delay: 1.2s; }
+  @keyframes puff { 0% { opacity: .9; transform: translate(0,0) scale(.3); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.6); } }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; margin-top: 56px; background: var(--bg2); }
+  .stats div { padding: 20px; border-right: 1px solid var(--line); }
+  .stats div:last-child { border-right: 0; }
+  .stats b { display: block; font-family: var(--display); font-size: 2.1rem; line-height: 1.1; }
+  .stats span { font-size: .85rem; color: var(--muted); }
+
+  /* ---------- sections ---------- */
+  section { padding: 90px 0; border-top: 1px solid var(--line); }
+  .sec-head { max-width: 640px; margin-bottom: 36px; }
+  .sec-head h2 { font-size: clamp(36px, 5vw, 60px); margin-bottom: 14px; }
+  .sec-head p { color: var(--muted); font-size: 1.15rem; margin: 0; }
+
+  /* demo */
+  .demo { border: 1px solid var(--line2); border-radius: 22px; overflow: hidden; background: var(--panel); }
+  .demo-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: .76rem; letter-spacing: .08em; color: var(--muted); flex-wrap: wrap; }
+  .demo-bar .live { color: var(--mint); }
+  .demo-bar .live::before { content: "● "; }
+  #room { display: block; width: 100%; height: auto; aspect-ratio: 900 / 500; cursor: crosshair; touch-action: manipulation; background: #1a1f3d; }
+  .demo-foot { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .demo-foot div { padding: 14px 16px; border-right: 1px solid var(--line); }
+  .demo-foot div:last-child { border-right: 0; }
+  .demo-foot b { display: block; font-family: var(--mono); font-size: 1.3rem; color: var(--mint); }
+  .demo-foot span { font-size: .8rem; color: var(--muted); }
+
+  /* how it works */
+  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 26px; }
+  .card .num { font-family: var(--mono); font-size: .75rem; letter-spacing: .14em; color: var(--mint); }
+  .card h3 { font-size: 1.6rem; margin: 10px 0 10px; }
+  .card p { color: var(--muted); margin: 0; }
+  .loop { margin-top: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 22px; display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; }
+  .loop svg { width: 230px; max-width: 100%; }
+  .loop p { color: var(--muted); margin: 0; }
+  .loop p b { color: var(--text); }
+  .flow { stroke-dasharray: 6 8; animation: flow 1s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -14; } }
+
+  /* team */
+  .team { display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; align-items: stretch; }
+  .quote { background: linear-gradient(160deg, var(--panel2), var(--panel)); border: 1px solid var(--line2); border-radius: 22px; padding: 32px; position: relative; }
+  .quote blockquote { margin: 0; font-family: var(--display); font-size: clamp(22px, 2.4vw, 28px); line-height: 1.3; }
+  .quote blockquote p { margin: 0 0 12px; }
+  .quote .who { margin-top: 20px; display: flex; align-items: center; gap: 14px; }
+  .quote .who img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--line2); background: var(--panel2); }
+  .quote .who b { display: block; }
+  .quote .who span { color: var(--muted); font-size: .9rem; }
+  .quote.leema { background: #2a1450; border-color: #4b2a85; }
+  .quote.leema blockquote { font-family: 'Bungee', sans-serif; font-weight: 400; font-size: clamp(19px, 2vw, 23px); color: #ffe27a; }
+  .credits { display: flex; flex-direction: column; gap: 18px; }
+
+  /* terafab */
+  .fab { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: center; }
+  .fab-photo { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid var(--line2); aspect-ratio: 4 / 3; background: var(--panel); }
+  .fab-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fab-photo .tag { position: absolute; left: 14px; bottom: 14px; background: rgba(8,10,20,.8); border: 1px solid var(--line2); border-radius: 10px; padding: 8px 12px; font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; }
+  .board { background: #05060d; border: 1px solid var(--line2); border-radius: 18px; padding: 6px; font-family: var(--mono); margin: 22px 0; }
+  .board div { display: flex; justify-content: space-between; gap: 10px; padding: 10px 14px; border-bottom: 1px dashed var(--line); font-size: .86rem; }
+  .board div:last-child { border-bottom: 0; }
+  .board span { color: var(--muted); }
+  .board b { color: var(--amber); font-weight: 500; }
+  .board b.ok { color: var(--mint); }
+  .fab p { color: var(--muted); }
+
+  /* specs */
+  .spec-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--panel); }
+  .spec-table th, .spec-table td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .spec-table th { font-family: var(--mono); font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); font-weight: 500; background: var(--bg2); }
+  .spec-table td:first-child { color: var(--muted); width: 28%; }
+  .spec-table td.neo { color: var(--mint); font-weight: 500; }
+  .spec-table tr:last-child td { border-bottom: 0; }
+  .scroll-x { overflow-x: auto; border-radius: 18px; }
+
+  /* reserve */
+  .reserve { text-align: center; background: radial-gradient(70% 90% at 50% 0%, #7b4fff40, transparent), var(--panel); border: 1px solid var(--line2); border-radius: 28px; padding: 60px 20px; }
+  .reserve h2 { font-size: clamp(40px, 6vw, 72px); margin: 10px 0 12px; }
+  .reserve .price { font-family: var(--display); font-size: clamp(44px, 7vw, 80px); margin: 10px 0 0; }
+  .reserve .price small { font-family: var(--mono); font-size: .9rem; color: var(--muted); display: block; margin-top: 6px; }
+  .reserve p { color: var(--muted); max-width: 46ch; margin: 0 auto 26px; }
+  #reserveMsg { min-height: 1.6em; margin-top: 18px; font-family: var(--mono); font-size: .9rem; color: var(--mint); }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0 60px; color: var(--dim); font-size: .85rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+  footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  footer a { text-decoration: none; color: var(--muted); }
+  footer a:hover { color: var(--text); }
+
+  @media (max-width: 860px) {
+    .topnav { display: none; }
+    .hero { padding-top: 40px; }
+    .hero .wrap, .team, .fab { grid-template-columns: 1fr; }
+    .hero-art { max-width: 320px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stats div:nth-child(2) { border-right: 0; }
+    .stats div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .how { grid-template-columns: 1fr; }
+    .loop { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    section { padding: 64px 0; }
+    .demo-foot b { font-size: 1.05rem; }
+  }
+  @media (max-width: 420px) {
+    .oddly-logo small { display: none; }
+    .collab { gap: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="collab">
+      <a class="oddly-logo" href="https://www.oddly-inc.com" aria-label="Oddly, Inc.">
+        <svg viewBox="-128 -128 256 256" aria-hidden="true"><g fill="none" stroke-width="18" stroke-linecap="round"><path stroke="#7B4FFF" d="M96.59 25.88A100 100 0 0 1 -96.59 25.88 M-96.59 -25.88A100 100 0 0 1 96.59 -25.88"/><path stroke="#2EE9A5" d="M-21.13 50.75A50 56 0 0 1 -21.13 -50.75 M21.13 -50.75A50 56 0 0 1 21.13 50.75"/></g></svg>
+        <span class="lt">Oddly<small>, INC.</small></span>
+      </a>
+      <span class="x">×</span>
+      <a class="leema-logo" href="index.html">leema!</a>
+    </div>
+    <nav class="topnav" aria-label="Page">
+      <a href="#demo">Thrusters</a>
+      <a href="#team">Team</a>
+      <a href="#terafab">Terafab</a>
+      <a href="#specs">Specs</a>
+      <a href="#reserve">Reserve</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="pending">Certification: Pending</span>
+        <h1>Vac <em>Neo</em></h1>
+        <p class="lead">A robot vacuum with <b>no wheels</b>. It moves on <b>cold air thrusters</b>. Co-invented by Leema and the Oddly Roadster team. Built at the Oddly Terafab.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#reserve">Reserve a Vac Neo</a>
+          <a class="btn ghost" href="#demo">Watch it thrust →</a>
+        </div>
+        <p class="fine">A collaboration between Leema and Oddly, Inc. The thrusters use cold air. The air is from your house. You will get it back.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="ring"></div><div class="ring r2"></div>
+        <span class="puff p1"></span><span class="puff p2"></span><span class="puff p3"></span><span class="puff p4"></span>
+        <svg class="neo" viewBox="0 0 200 200">
+          <defs>
+            <radialGradient id="shell" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3a4080"/><stop offset="1" stop-color="#151935"/></radialGradient>
+          </defs>
+          <circle cx="100" cy="100" r="86" fill="#0b0d1c"/>
+          <circle cx="100" cy="100" r="80" fill="url(#shell)" stroke="#323865" stroke-width="2"/>
+          <!-- 8 thruster nozzles -->
+          <g fill="#bff6ff" stroke="#0b0d1c" stroke-width="3">
+            <rect x="93" y="8" width="14" height="14" rx="3"/>
+            <rect x="93" y="178" width="14" height="14" rx="3"/>
+            <rect x="8" y="93" width="14" height="14" rx="3"/>
+            <rect x="178" y="93" width="14" height="14" rx="3"/>
+            <rect x="33" y="33" width="14" height="14" rx="3" transform="rotate(45 40 40)"/>
+            <rect x="153" y="33" width="14" height="14" rx="3" transform="rotate(45 160 40)"/>
+            <rect x="33" y="153" width="14" height="14" rx="3" transform="rotate(45 40 160)"/>
+            <rect x="153" y="153" width="14" height="14" rx="3" transform="rotate(45 160 160)"/>
+          </g>
+          <!-- mint ring + oddly mark -->
+          <circle cx="100" cy="100" r="56" fill="none" stroke="#2EE9A5" stroke-width="3" stroke-dasharray="4 7"/>
+          <g transform="translate(100 64) scale(.12)" fill="none" stroke-width="18" stroke-linecap="round"><path stroke="#7B4FFF" d="M96.59 25.88A100 100 0 0 1 -96.59 25.88 M-96.59 -25.88A100 100 0 0 1 96.59 -25.88"/><path stroke="#2EE9A5" d="M-21.13 50.75A50 56 0 0 1 -21.13 -50.75 M21.13 -50.75A50 56 0 0 1 21.13 50.75"/></g>
+          <!-- leema googly eyes -->
+          <circle cx="78" cy="108" r="17" fill="#fff" stroke="#0b0d1c" stroke-width="4"/>
+          <circle cx="122" cy="108" r="17" fill="#fff" stroke="#0b0d1c" stroke-width="4"/>
+          <circle cx="82" cy="112" r="8" fill="#0b0d1c"/>
+          <circle cx="126" cy="112" r="8" fill="#0b0d1c"/>
+          <text x="100" y="171" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2" fill="#9A9EC0">VAC NEO</text>
+        </svg>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="stats">
+        <div><b>8</b><span>cold air thrusters</span></div>
+        <div><b>0</b><span>wheels</span></div>
+        <div><b>0.6 s</b><span>stairs, one step (no zoom needed)</span></div>
+        <div><b>100%</b><span>of thrust is your own air</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEMO -->
+  <section id="demo">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Live thruster demo</p>
+        <h2>Pssht. Pssht. Clean.</h2>
+        <p>The Vac Neo does not roll. It glides on a cushion of air and steers with eight cold air thrusters. To stop, it fires the other way. Tap or click the floor to drop a crumb and watch it go.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-bar"><span class="live">LIVE · LIVING ROOM · TOP VIEW</span><span>TAP THE FLOOR TO DROP CRUMBS</span></div>
+        <canvas id="room" width="900" height="500" aria-label="Interactive top-down view: the Vac Neo glides around a room using cold air thruster puffs to reach crumbs. Click or tap to drop a crumb."></canvas>
+        <div class="demo-foot">
+          <div><b id="cCrumbs">0</b><span>crumbs collected</span></div>
+          <div><b id="cPuffs">0</b><span>thruster puffs</span></div>
+          <div><b id="cSpeed">0.0</b><span>speed (m/s)</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">How it works</p>
+        <h2>It breathes in. It breathes out. It moves.</h2>
+        <p>Every vacuum sucks air in. Every other vacuum then wastes it. The Vac Neo uses it.</p>
+      </div>
+      <div class="how">
+        <div class="card"><span class="num">01 · INTAKE</span><h3>Suck</h3><p>The vacuum pulls in air, dust, crumbs, and the occasional sock. The dust goes in the bin. The air goes in the tank. The sock goes wherever socks go.</p></div>
+        <div class="card"><span class="num">02 · CHILL</span><h3>Squeeze</h3><p>The air is compressed and cooled until it is very cold and very annoyed. That is stored thrust. The Roadster team calls it "a rocket that has calmed down."</p></div>
+        <div class="card"><span class="num">03 · THRUST</span><h3>Pssht</h3><p>Eight nozzles fire short puffs of cold air to push, steer, and brake. For stairs, the bottom nozzles fire together and the Vac Neo simply goes up.</p></div>
+      </div>
+      <div class="loop">
+        <svg viewBox="0 0 240 140" aria-hidden="true">
+          <rect x="70" y="40" width="100" height="60" rx="30" fill="#181C38" stroke="#323865" stroke-width="2"/>
+          <text x="120" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#EDEDF7">TANK</text>
+          <path class="flow" d="M10 70 H68" stroke="#bff6ff" stroke-width="4" fill="none"/>
+          <path class="flow" d="M172 70 H230" stroke="#2EE9A5" stroke-width="4" fill="none"/>
+          <text x="10" y="58" font-family="JetBrains Mono, monospace" font-size="10" fill="#9A9EC0">AIR IN</text>
+          <text x="186" y="58" font-family="JetBrains Mono, monospace" font-size="10" fill="#9A9EC0">THRUST</text>
+          <path class="flow" d="M230 90 C230 135 10 135 10 90" stroke="#7B4FFF" stroke-width="3" fill="none"/>
+          <text x="120" y="133" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#666B92">SAME AIR · CLOSED LOOP</text>
+        </svg>
+        <p><b>The Closed Loop™.</b> The air the Vac Neo pushes out is the same air it sucks back in a moment later. In theory it could run forever. In practice it runs for 90 minutes, then it needs a nap.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Co-invented by</p>
+        <h2>Leema × the Oddly Roadster team</h2>
+        <p>Leema brought the vacuum and the googly eyes. Oddly, Inc. brought the rocket engineers who made the <a href="https://www.oddly-inc.com/roadster.html">Roadster</a> fly. Rockets are not allowed indoors, so they had to get creative.</p>
+      </div>
+      <div class="team">
+        <div class="quote">
+          <blockquote>
+            <p>"Our Roadster flies on rockets. Rockets are not permitted indoors. Legal was very clear. Twice."</p>
+            <p>"So we used cold air. Cold air is simply a rocket that has calmed down."</p>
+            <p>"Yes, we once said the other Roadster flies on air. That was a car. This is a vacuum. Completely different air."</p>
+          </blockquote>
+          <div class="who">
+            <img src="media/stephen-stubborn-face.jpg" alt="Stephen Stubborn" loading="lazy" onerror="this.style.display='none'">
+            <div><b>Stephen Stubborn</b><span>CEO, Oddly, Inc. Pronounced "Stefen Stu-Born."</span></div>
+          </div>
+        </div>
+        <div class="credits">
+          <div class="quote leema">
+            <blockquote>"We asked them to make our vacuum faster. They said 'rockets.' We said 'inside?!' They said 'okay, AIR rockets.' Best day ever."</blockquote>
+            <div class="who"><div><b style="color:#fff">Leema</b><span style="color:#d8c4ff">Robots that go really, really fast</span></div></div>
+          </div>
+          <div class="card">
+            <span class="num">WHO DID WHAT</span>
+            <p style="margin-top:10px"><b style="color:var(--text)">Leema:</b> the vacuum, the suction, the googly eyes, the speed.<br>
+            <b style="color:var(--text)">Oddly Roadster team:</b> the thrusters, the tank, the backflip software (disabled indoors).<br>
+            <b style="color:var(--text)">Stephen Stupid, CFO (no relation):</b> the price.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TERAFAB -->
+  <section id="terafab">
+    <div class="wrap fab">
+      <div class="fab-photo">
+        <img src="media/terafab-entrance.jpg" alt="The main entrance of the Oddly Terafab in Santa Barbara" loading="lazy" onerror="this.parentNode.style.background='linear-gradient(135deg,#181C38,#0D1020)'; this.remove();">
+        <span class="tag">ODDLY TERAFAB · 1 ODDLY WAY · SANTA BARBARA, CA</span>
+      </div>
+      <div>
+        <p class="eyebrow">Manufactured at</p>
+        <h2 style="font-size:clamp(34px,4.6vw,54px);margin-bottom:14px">The Oddly Terafab</h2>
+        <p>Every Vac Neo is built at the <a href="https://www.oddly-inc.com/terafab.html">Oddly Terafab</a> in Santa Barbara, California: one building where Oddly makes everything. Roadsters on one side. Vac Neos on the other. A duck pond in the middle that is part of the test track.</p>
+        <div class="board" aria-live="off">
+          <div><span>LINE</span><b class="ok">VAC NEO · HALL 8</b></div>
+          <div><span>PRODUCTION STARTED</span><b>TODAY</b></div>
+          <div><span>VAC NEOS BUILT TODAY</span><b id="built">0</b></div>
+          <div><span>THRUSTER TEST</span><b class="ok">PSSHT ✓</b></div>
+          <div><span>DAYS WITHOUT INCIDENT</span><b>0</b></div>
+        </div>
+        <p>Each one is tested by gliding across the Terafab floor, up the main stairs, and around the duck pond. The ducks have been told.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECS -->
+  <section id="specs">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Specifications</p>
+        <h2>Vac Neo vs. Leema Now</h2>
+        <p>The <a href="now.html">Leema Now</a> is still great. It just has to go really fast and stop to get up the stairs. The Vac Neo just goes up.</p>
+      </div>
+      <div class="scroll-x">
+        <table class="spec-table">
+          <tr><th></th><th>Vac Neo</th><th>Leema Now</th></tr>
+          <tr><td>Made by</td><td class="neo">Leema × Oddly, Inc.</td><td>Leema</td></tr>
+          <tr><td>Moves with</td><td class="neo">8 cold air thrusters</td><td>Wheels, very fast</td></tr>
+          <tr><td>Stairs</td><td class="neo">Bottom thrusters fire. It goes up.</td><td>Zoom-Stop-Fly™</td></tr>
+          <tr><td>Brakes</td><td class="neo">Fires the other way</td><td>Just stops (0 inches)</td></tr>
+          <tr><td>Sound</td><td class="neo">"pssht"</td><td>"VROOM", "SCREEECH"</td></tr>
+          <tr><td>Battery</td><td class="neo">90 minutes, then a nap</td><td>4 hours, or 9,000 rooms</td></tr>
+          <tr><td>Googly eyes</td><td class="neo">2 (Leema insisted)</td><td>Yes</td></tr>
+          <tr><td>Backflip</td><td class="neo">Possible. Disabled indoors.</td><td>Last stair only</td></tr>
+          <tr><td>Built at</td><td class="neo">Oddly Terafab, Santa Barbara</td><td>Leema garage</td></tr>
+          <tr><td>Certification</td><td class="neo">Pending</td><td>Probably fine</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVE -->
+  <section id="reserve">
+    <div class="wrap">
+      <div class="reserve">
+        <span class="pending">Certification: Pending</span>
+        <h2>Reserve the Vac Neo</h2>
+        <p>Pay with Oddly Premium Rewards and earn 10× at Oddly <i>and</i> 5× at Leema at the same time. Stephen Stupid says that is 15×. Nobody has checked.</p>
+        <div class="price">$899<small>DEPOSIT: $8.99 · SHIPS FROM THE TERAFAB</small></div>
+        <p style="margin-top:22px"><button class="btn primary" id="reserveBtn" type="button">Reserve now · pssht</button></p>
+        <div id="reserveMsg" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="collab">
+      <a class="oddly-logo" href="https://www.oddly-inc.com" aria-label="Oddly, Inc.">
+        <svg viewBox="-128 -128 256 256" aria-hidden="true"><g fill="none" stroke-width="18" stroke-linecap="round"><path stroke="#7B4FFF" d="M96.59 25.88A100 100 0 0 1 -96.59 25.88 M-96.59 -25.88A100 100 0 0 1 96.59 -25.88"/><path stroke="#2EE9A5" d="M-21.13 50.75A50 56 0 0 1 -21.13 -50.75 M21.13 -50.75A50 56 0 0 1 21.13 50.75"/></g></svg>
+        <span class="lt">Oddly<small>, INC.</small></span>
+      </a>
+      <span class="x">×</span>
+      <a class="leema-logo" href="index.html">leema!</a>
+    </div>
+    <nav>
+      <a href="index.html">Leema home</a>
+      <a href="now.html">Now Vacuum</a>
+      <a href="https://www.oddly-inc.com">oddly-inc.com</a>
+      <a href="https://www.oddly-inc.com/terafab.html">Terafab</a>
+    </nav>
+  </div>
+  <div class="wrap" style="margin-top:18px">
+    <p style="margin:0">© 2026 Leema and Oddly, Inc. The Vac Neo is a fictional product on a website. Certification: Pending. This is not a bug.</p>
+  </div>
+</footer>
+
+<script>
+/* ---------- Terafab counter ---------- */
+(function () {
+  const el = document.getElementById('built');
+  let n = 0;
+  setInterval(() => { n += Math.random() < 0.7 ? 1 : 0; el.textContent = n.toLocaleString(); }, 1300);
+})();
+
+/* ---------- Reserve button ---------- */
+(function () {
+  const btn = document.getElementById('reserveBtn'), msg = document.getElementById('reserveMsg');
+  const lines = [
+    'Reserved. Your Vac Neo is being built at the Terafab. Production started today.',
+    'Reserved again. You now have two. They will glide toward each other. This is normal.',
+    'Three. Stephen Stupid has called to thank you personally. He is still on hold.',
+    'Certification is still pending. Your enthusiasm is not.'
+  ];
+  let i = 0;
+  btn.addEventListener('click', () => { msg.textContent = lines[Math.min(i++, lines.length - 1)]; });
+})();
+
+/* ---------- Thruster demo ---------- */
+(function () {
+  const cv = document.getElementById('room');
+  const ctx = cv.getContext('2d');
+  const VW = 900, VH = 500;
+  const R = 34;                   // robot radius
+  const WALL = 26;                // wall thickness
+  const THRUST = 520;             // max acceleration from thrusters (px/s^2)
+  const MAXV = 300;               // cruising speed
+  const DRAG = 0.55;              // air cushion drag (per second, small: it glides)
+  const NOZ = 8;
+
+  const elCrumbs = document.getElementById('cCrumbs');
+  const elPuffs = document.getElementById('cPuffs');
+  const elSpeed = document.getElementById('cSpeed');
+
+  const bot = { x: 200, y: 260, vx: 0, vy: 0, a: 0, spin: 0.6, look: 0, bob: 0 };
+  let crumbs = [], puffs = [], sparkles = [];
+  let collected = 0, puffCount = 0;
+  let nozzleCd = new Array(NOZ).fill(0);
+  let idle = 0;
+
+  // furniture to make the room feel real (axis-aligned boxes the robot glides around/under)
+  const rug = { x: 300, y: 150, w: 320, h: 200 };
+  const obstacles = [
+    { x: 640, y: WALL, w: 200, h: 70, c: '#4b2a85', label: 'COUCH' },
+    { x: WALL, y: 380, w: 90, h: 94, c: '#2b3266', label: 'PLANT' }
+  ];
+
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function freeSpot() {
+    for (let k = 0; k < 40; k++) {
+      const x = rnd(WALL + 30, VW - WALL - 30), y = rnd(WALL + 30, VH - WALL - 30);
+      if (!obstacles.some(o => x > o.x - 20 && x < o.x + o.w + 20 && y > o.y - 20 && y < o.y + o.h + 20) &&
+          Math.hypot(x - bot.x, y - bot.y) > 120) return { x, y };
+    }
+    return { x: VW / 2, y: VH / 2 };
+  }
+  function addCrumb(x, y, user) {
+    crumbs.push({ x, y, r: rnd(4, 7), t: 0, user: !!user, hue: ['#ffcf7a', '#ffb347', '#ffe0a3'][Math.floor(Math.random() * 3)] });
+    if (crumbs.length > 14) crumbs.shift();
+  }
+  for (let i = 0; i < 4; i++) { const p = freeSpot(); addCrumb(p.x, p.y); }
+
+  // pick target: user crumbs first, otherwise nearest
+  function target() {
+    if (!crumbs.length) return null;
+    const pool = crumbs.some(c => c.user) ? crumbs.filter(c => c.user) : crumbs;
+    let best = null, bd = 1e9;
+    pool.forEach(c => { const d = Math.hypot(c.x - bot.x, c.y - bot.y); if (d < bd) { bd = d; best = c; } });
+    return best;
+  }
+
+  function firePuff(i, strength) {
+    // nozzle i points outward at angle bot.a + i*45deg; air goes out that way
+    const ang = bot.a + i * Math.PI * 2 / NOZ;
+    const nx = Math.cos(ang), ny = Math.sin(ang);
+    const sx = bot.x + nx * (R + 4), sy = bot.y + ny * (R + 4);
+    const sp = 160 + strength * 220;
+    for (let k = 0; k < 3; k++) {
+      const j = rnd(-0.25, 0.25);
+      puffs.push({ x: sx, y: sy, vx: (Math.cos(ang + j)) * sp * rnd(.6, 1) + bot.vx * .3, vy: (Math.sin(ang + j)) * sp * rnd(.6, 1) + bot.vy * .3, r: rnd(5, 9), t: 0, life: rnd(.45, .7) });
+    }
+    nozzleCd[i] = 0.09;
+    puffCount++;
+  }
+
+  function update(dt) {
+    const tgt = target();
+    let fx = 0, fy = 0;
+    if (tgt) {
+      idle = 0;
+      const dx = tgt.x - bot.x, dy = tgt.y - bot.y, d = Math.hypot(dx, dy) || 1;
+      // "arrive" steering: slow down as we get close, so the thrusters brake
+      const want = Math.min(MAXV, d * 2.2);
+      const dvx = dx / d * want - bot.vx, dvy = dy / d * want - bot.vy;
+      const dm = Math.hypot(dvx, dvy);
+      if (dm > 12) {
+        const k = Math.min(1, dm / 140);
+        fx = dvx / dm * THRUST * k; fy = dvy / dm * THRUST * k;
+      }
+      bot.look = Math.atan2(dy, dx);
+    } else {
+      idle += dt;
+      // gently hold position with tiny braking puffs
+      const s = Math.hypot(bot.vx, bot.vy);
+      if (s > 15) { fx = -bot.vx / s * THRUST * .6; fy = -bot.vy / s * THRUST * .6; }
+      if (idle > 0.8) { const p = freeSpot(); addCrumb(p.x, p.y); idle = 0; }
+    }
+
+    // fire the nozzles pointing opposite to the force (air out one way, robot goes the other)
+    const fm = Math.hypot(fx, fy);
+    for (let i = 0; i < NOZ; i++) nozzleCd[i] -= dt;
+    bot.firing = [];
+    if (fm > 1) {
+      for (let i = 0; i < NOZ; i++) {
+        const ang = bot.a + i * Math.PI * 2 / NOZ;
+        const dot = (Math.cos(ang) * fx + Math.sin(ang) * fy) / fm;
+        if (dot < -0.55) {
+          bot.firing.push(i);
+          if (nozzleCd[i] <= 0) firePuff(i, fm / THRUST);
+        }
+      }
+    }
+
+    bot.vx += fx * dt; bot.vy += fy * dt;
+    const damp = Math.exp(-DRAG * dt);
+    bot.vx *= damp; bot.vy *= damp;
+    bot.x += bot.vx * dt; bot.y += bot.vy * dt;
+    bot.a += bot.spin * dt;            // it slowly spins as it glides. Premium.
+    bot.bob += dt;
+
+    // walls
+    const minX = WALL + R, maxX = VW - WALL - R, minY = WALL + R, maxY = VH - WALL - R;
+    if (bot.x < minX) { bot.x = minX; bot.vx = Math.abs(bot.vx) * .4; bonk(); }
+    if (bot.x > maxX) { bot.x = maxX; bot.vx = -Math.abs(bot.vx) * .4; bonk(); }
+    if (bot.y < minY) { bot.y = minY; bot.vy = Math.abs(bot.vy) * .4; bonk(); }
+    if (bot.y > maxY) { bot.y = maxY; bot.vy = -Math.abs(bot.vy) * .4; bonk(); }
+    // furniture (circle vs box)
+    obstacles.forEach(o => {
+      const cx = Math.max(o.x, Math.min(bot.x, o.x + o.w)), cy = Math.max(o.y, Math.min(bot.y, o.y + o.h));
+      const dx = bot.x - cx, dy = bot.y - cy, d = Math.hypot(dx, dy);
+      if (d < R && d > 0) {
+        const nx = dx / d, ny = dy / d;
+        bot.x = cx + nx * R; bot.y = cy + ny * R;
+        const vn = bot.vx * nx + bot.vy * ny;
+        if (vn < 0) { bot.vx -= 1.4 * vn * nx; bot.vy -= 1.4 * vn * ny; bonk(); }
+      }
+    });
+
+    // eat crumbs
+    crumbs = crumbs.filter(c => {
+      c.t += dt;
+      if (Math.hypot(c.x - bot.x, c.y - bot.y) < R * 0.8) {
+        collected++;
+        for (let k = 0; k < 8; k++) { const a = Math.random() * 6.28; sparkles.push({ x: c.x, y: c.y, vx: Math.cos(a) * 90, vy: Math.sin(a) * 90, t: 0 }); }
+        return false;
+      }
+      return true;
+    });
+
+    puffs.forEach(p => { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= Math.exp(-3.5 * dt); p.vy *= Math.exp(-3.5 * dt); });
+    puffs = puffs.filter(p => p.t < p.life);
+    sparkles.forEach(s => { s.t += dt; s.x += s.vx * dt; s.y += s.vy * dt; });
+    sparkles = sparkles.filter(s => s.t < .4);
+    bonkCd -= dt;
+  }
+  let bonkCd = 0, bonks = [];
+  function bonk() { if (bonkCd > 0) return; bonkCd = .5; bonks.push({ x: bot.x, y: bot.y - 46, t: 0 }); }
+
+  function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+
+  function draw() {
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    // floor: wood planks
+    ctx.fillStyle = '#2a2f55'; ctx.fillRect(0, 0, VW, VH);
+    for (let y = WALL, row = 0; y < VH - WALL; y += 34, row++) {
+      ctx.fillStyle = row % 2 ? '#262b4f' : '#2c3259';
+      ctx.fillRect(WALL, y, VW - WALL * 2, 34);
+      ctx.strokeStyle = '#1f2445'; ctx.lineWidth = 2;
+      for (let x = WALL + (row % 3) * 70; x < VW - WALL; x += 210) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 34); ctx.stroke(); }
+    }
+    // rug
+    rr(rug.x, rug.y, rug.w, rug.h, 16); ctx.fillStyle = '#3a2470'; ctx.fill();
+    ctx.strokeStyle = '#7B4FFF'; ctx.lineWidth = 3; ctx.setLineDash([8, 8]); rr(rug.x + 10, rug.y + 10, rug.w - 20, rug.h - 20, 10); ctx.stroke(); ctx.setLineDash([]);
+    // oddly mark on the rug
+    ctx.save(); ctx.translate(rug.x + rug.w / 2, rug.y + rug.h / 2); ctx.scale(.3, .3); ctx.globalAlpha = .35;
+    ctx.lineWidth = 18; ctx.lineCap = 'round';
+    ctx.strokeStyle = '#7B4FFF'; ctx.stroke(new Path2D('M96.59 25.88A100 100 0 0 1 -96.59 25.88 M-96.59 -25.88A100 100 0 0 1 96.59 -25.88'));
+    ctx.strokeStyle = '#2EE9A5'; ctx.stroke(new Path2D('M-21.13 50.75A50 56 0 0 1 -21.13 -50.75 M21.13 -50.75A50 56 0 0 1 21.13 50.75'));
+    ctx.restore();
+    // walls
+    ctx.fillStyle = '#0d1020'; ctx.fillRect(0, 0, VW, WALL); ctx.fillRect(0, VH - WALL, VW, WALL); ctx.fillRect(0, 0, WALL, VH); ctx.fillRect(VW - WALL, 0, WALL, VH);
+    // furniture
+    obstacles.forEach(o => {
+      rr(o.x, o.y, o.w, o.h, 12); ctx.fillStyle = o.c; ctx.fill();
+      ctx.strokeStyle = '#0d1020'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.fillStyle = '#ffffff88'; ctx.font = '500 11px "JetBrains Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(o.label, o.x + o.w / 2, o.y + o.h / 2);
+    });
+    // crumbs
+    crumbs.forEach(c => {
+      const s = Math.min(1, c.t * 6);
+      ctx.fillStyle = 'rgba(255,200,120,.18)'; ctx.beginPath(); ctx.arc(c.x, c.y, c.r * s * 2.2, 0, 7); ctx.fill();
+      ctx.fillStyle = c.hue; ctx.beginPath(); ctx.arc(c.x, c.y, c.r * s, 0, 7); ctx.fill();
+      if (c.user) { ctx.strokeStyle = '#2EE9A5aa'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(c.x, c.y, c.r + 6 + Math.sin(c.t * 6) * 2, 0, 7); ctx.stroke(); }
+    });
+    // cold air puffs (under the robot)
+    puffs.forEach(p => {
+      const k = p.t / p.life;
+      ctx.fillStyle = `rgba(214,250,255,${0.55 * (1 - k)})`;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (1 + k * 2.2), 0, 7); ctx.fill();
+    });
+    // robot shadow + air cushion glow
+    const g = ctx.createRadialGradient(bot.x, bot.y + 6, R * .6, bot.x, bot.y + 6, R * 1.6);
+    g.addColorStop(0, 'rgba(46,233,165,.25)'); g.addColorStop(1, 'rgba(46,233,165,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bot.x, bot.y + 6, R * 1.6, 0, 7); ctx.fill();
+    // robot body
+    ctx.save(); ctx.translate(bot.x, bot.y);
+    ctx.save(); ctx.rotate(bot.a);
+    ctx.fillStyle = '#0b0d1c'; ctx.beginPath(); ctx.arc(0, 0, R + 3, 0, 7); ctx.fill();
+    const sg = ctx.createRadialGradient(-8, -10, 4, 0, 0, R);
+    sg.addColorStop(0, '#454c92'); sg.addColorStop(1, '#171b3a');
+    ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(0, 0, R, 0, 7); ctx.fill();
+    for (let i = 0; i < NOZ; i++) {
+      const ang = i * Math.PI * 2 / NOZ;
+      ctx.save(); ctx.rotate(ang);
+      ctx.fillStyle = (bot.firing || []).includes(i) ? '#ffffff' : '#7fd8e6';
+      ctx.fillRect(R - 4, -4, 8, 8);
+      ctx.restore();
+    }
+    ctx.strokeStyle = '#2EE9A5'; ctx.lineWidth = 2; ctx.setLineDash([3, 5]);
+    ctx.beginPath(); ctx.arc(0, 0, R - 9, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+    ctx.restore();
+    // googly eyes always face the target (they do not spin, Leema insisted)
+    const la = bot.look;
+    const ex = Math.cos(la), ey = Math.sin(la), px = -ey, py = ex;
+    [-1, 1].forEach(sd => {
+      const cx = ex * 9 + px * sd * 9, cy = ey * 9 + py * sd * 9;
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#0b0d1c'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(cx, cy, 7, 0, 7); ctx.fill(); ctx.stroke();
+      const lag = Math.min(3.2, Math.hypot(bot.vx, bot.vy) / 80);
+      ctx.fillStyle = '#0b0d1c';
+      ctx.beginPath(); ctx.arc(cx + ex * 2.5 - bot.vx / (Math.hypot(bot.vx, bot.vy) || 1) * lag * .4, cy + ey * 2.5 - bot.vy / (Math.hypot(bot.vx, bot.vy) || 1) * lag * .4, 3.3, 0, 7); ctx.fill();
+    });
+    ctx.restore();
+    // sparkles
+    sparkles.forEach(s => { ctx.fillStyle = `rgba(46,233,165,${1 - s.t / .4})`; ctx.fillRect(s.x - 2, s.y - 2, 4, 4); });
+    // bonk text
+    bonks.forEach(b => {
+      b.t += 1 / 60;
+      ctx.globalAlpha = Math.max(0, 1 - b.t / .7);
+      ctx.font = '16px Bungee, sans-serif'; ctx.textAlign = 'center';
+      ctx.lineWidth = 5; ctx.strokeStyle = '#0b0d1c'; ctx.strokeText('bonk', b.x, b.y - b.t * 30);
+      ctx.fillStyle = '#ff3d8b'; ctx.fillText('bonk', b.x, b.y - b.t * 30);
+      ctx.globalAlpha = 1;
+    });
+    bonks = bonks.filter(b => b.t < .7);
+
+    elCrumbs.textContent = collected;
+    elPuffs.textContent = puffCount.toLocaleString();
+    elSpeed.textContent = (Math.hypot(bot.vx, bot.vy) / 100).toFixed(1);
+  }
+
+  cv.addEventListener('pointerdown', e => {
+    const r = cv.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width * VW, y = (e.clientY - r.top) / r.height * VH;
+    if (x < WALL || x > VW - WALL || y < WALL || y > VH - WALL) return;
+    if (obstacles.some(o => x > o.x && x < o.x + o.w && y > o.y && y < o.y + o.h)) return;
+    addCrumb(x, y, true);
+  });
+
+  let scale = 1;
+  function resize() { const dpr = Math.min(2, window.devicePixelRatio || 1); scale = (cv.clientWidth || VW) * dpr / VW; cv.width = Math.round(VW * scale); cv.height = Math.round(VH * scale); draw(); }
+  window.addEventListener('resize', resize);
+  resize();
+
+  let visible = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(cv);
+  let last = performance.now();
+  function frame(now) {
+    let dt = Math.max(0, Math.min(0.033, (now - last) / 1000)); last = now;
+    if (visible) { update(dt); draw(); }
+    requestAnimationFrame(frame);
+  }
+  window.__neo = { step(dt) { update(dt); draw(); }, get s() { return { x: bot.x, y: bot.y, v: Math.hypot(bot.vx, bot.vy), collected, puffCount, crumbs: crumbs.length }; }, drop: addCrumb };
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

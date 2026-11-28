@@ -5,6 +5,8 @@ Website for **Leema**, the robot company, and its first robot: the **Leema Now R
 ## Pages
 - `index.html`: the Leema main page (company home, robots list, about)
 - `now.html`: the Now Robot Vacuum page, with the Zoom-Stop-Fly™ stairs animation
+- `vac-neo.html`: the Vac Neo, a Leema × Oddly, Inc. collab (cold air thrusters, Roadster team, built at the Terafab), with a clickable thruster demo
+- `media/`: the Stephen Stubborn headshot and Terafab photo, copied from the Oddly site
 - `CNAME`: the custom domain `leema.oddly-inc.com` for GitHub Pages
 
 ## Going live at leema.oddly-inc.com
