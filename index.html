@@ -107,7 +107,8 @@
   .sec-sub { font-size: 20px; color: var(--muted); margin: 0 0 28px; max-width: 46ch; }
 
   /* product cards */
-  .products { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; align-items: stretch; }
+  .products { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch; }
+  .products .prod .pic { aspect-ratio: 16 / 9; }
   .prod {
     background: var(--card); border: 5px solid var(--ink); border-radius: 26px; box-shadow: 9px 9px 0 var(--shadow);
     overflow: hidden; display: flex; flex-direction: column; text-decoration: none; transition: transform .15s, box-shadow .15s;
@@ -130,10 +131,10 @@
   .neo-pic svg { animation: floaty 2.6s ease-in-out infinite; }
   @keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
   .neo .badge { background: #96ecff; color: #2a1450; z-index: 2; }
-  .prod .pic.neo-pic svg { width: 50%; margin-top: 26px; }
+  .prod .pic.neo-pic svg { width: 36%; margin-top: 26px; }
   .walk-pic { background: #e3ffe9; background-image: radial-gradient(#9ef0b8 3px, transparent 3.5px); background-size: 22px 22px; }
   .walk .badge { background: #3ccf7a; color: #2a1450; z-index: 2; }
-  .prod .pic.walk-pic svg { width: 54%; margin-top: 26px; animation: floaty 1.6s ease-in-out infinite; }
+  .prod .pic.walk-pic svg { width: 38%; margin-top: 26px; animation: floaty 1.6s ease-in-out infinite; }
   .walk-pic .wl { transform-box: fill-box; transform-origin: 50% 0; animation: wstep .4s ease-in-out infinite alternate; }
   .walk-pic .wl.b { animation-delay: .4s; }
   @keyframes wstep { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
@@ -296,6 +297,14 @@
             <span class="go">Stomp stomp! See it →</span>
           </div>
         </a>
+        <div class="prod soon">
+          <div class="pic"><span class="q" aria-hidden="true">?!</span></div>
+          <div class="body">
+            <h3>Super Secret Robot #4</h3>
+            <p>So secret that even we don't know what it is yet. It might be fast. It might have legs. (It will probably have googly eyes.)</p>
+            <span class="go" style="color:var(--muted)">Coming later-ish</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
