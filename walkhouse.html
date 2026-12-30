@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leema Walkhouse</title>
+<meta name="description" content="The Leema Walkhouse: a robot house with six folding legs. It stands up in floods, walks away from fires, moves anywhere you want, swims, climbs mountains, and dances.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><path d=%22M18 46 L50 16 L82 46 Z%22 fill=%22%23ff3d8b%22 stroke=%22%232a1450%22 stroke-width=%225%22/><rect x=%2224%22 y=%2244%22 width=%2252%22 height=%2234%22 fill=%22%23ffd23f%22 stroke=%22%232a1450%22 stroke-width=%225%22/><path d=%22M30 78 L22 96 M50 78 L50 96 M70 78 L78 96%22 stroke=%22%232a1450%22 stroke-width=%227%22 stroke-linecap=%22round%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fff6d6;
+    --ink: #2a1450;
+    --pink: #ff3d8b;
+    --yellow: #ffd23f;
+    --cyan: #2ee6d6;
+    --purple: #7b3cff;
+    --orange: #ff8a1f;
+    --green: #3ccf7a;
+    --card: #ffffff;
+    --muted: #5c4a80;
+    --shadow: #2a1450;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    margin: 0; background: var(--bg);
+    background-image: radial-gradient(#3ccf7a40 2px, transparent 2.5px);
+    background-size: 28px 28px;
+    color: var(--ink); font-family: "Fredoka", system-ui, sans-serif; font-size: 18px; line-height: 1.5;
+    overflow-x: hidden;
+  }
+  main { overflow-x: clip; }
+  h1, h2, h3 { font-family: "Bungee", "Fredoka", sans-serif; font-weight: 400; line-height: 1.05; margin: 0; }
+  a { color: inherit; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+  /* ---------- ticker + nav ---------- */
+  .ticker { background: var(--ink); color: var(--green); font-family: "Bungee", sans-serif; font-size: 14px; white-space: nowrap; overflow: hidden; padding: 6px 0; }
+  .ticker span { display: inline-block; padding-left: 100%; animation: tick 26s linear infinite; }
+  @keyframes tick { to { transform: translateX(-100%); } }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; gap: 12px; flex-wrap: wrap; }
+  .logo { font-family: "Bungee", sans-serif; font-size: 34px; text-decoration: none; color: var(--pink); text-shadow: 3px 3px 0 var(--ink); transform: rotate(-3deg); display: inline-block; }
+  .logo:hover { animation: wobble .5s ease-in-out; }
+  @keyframes wobble { 0%,100%{transform:rotate(-3deg)} 25%{transform:rotate(6deg) scale(1.08)} 75%{transform:rotate(-8deg)} }
+  nav ul { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+  nav ul a { text-decoration: none; font-weight: 600; padding: 6px 14px; border-radius: 999px; border: 3px solid var(--ink); background: var(--card); box-shadow: 3px 3px 0 var(--shadow); display: inline-block; transition: transform .1s; }
+  nav ul a:hover { transform: translate(-2px,-2px) rotate(-2deg); background: var(--green); }
+
+  .btn { display: inline-block; font-family: "Bungee", sans-serif; font-size: 20px; padding: 14px 26px; border-radius: 18px; border: 4px solid var(--ink); background: var(--pink); color: #fff; text-decoration: none; cursor: pointer; box-shadow: 6px 6px 0 var(--shadow); transition: transform .1s, box-shadow .1s; }
+  .btn:hover { transform: translate(-3px,-3px) rotate(-1.5deg); box-shadow: 9px 9px 0 var(--shadow); }
+  .btn:active { transform: translate(4px,4px); box-shadow: 2px 2px 0 var(--shadow); }
+  .btn.alt { background: var(--green); color: var(--ink); }
+
+  /* ---------- hero ---------- */
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: center; padding: 28px 16px 40px; }
+  .sticker { display: inline-block; background: var(--green); border: 3px solid var(--ink); padding: 4px 14px; border-radius: 999px; font-weight: 700; transform: rotate(-4deg); box-shadow: 3px 3px 0 var(--shadow); margin-bottom: 14px; }
+  .hero h1 { font-size: clamp(50px, 8.6vw, 104px); margin: 0 0 14px; color: var(--yellow); text-shadow: 4px 4px 0 var(--pink), 8px 8px 0 var(--ink); }
+  .hero h1 span { display: block; }
+  .hero p.lead { font-size: 22px; margin: 0 0 24px; max-width: 34ch; }
+  .hero .ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .tiny { font-size: 12px; color: var(--muted); margin-top: 14px; }
+
+  .hero-art { position: relative; aspect-ratio: 1; max-width: 460px; width: 100%; justify-self: center; }
+  .sun { position: absolute; inset: 6%; background: #bdf3ff; border: 5px solid var(--ink); border-radius: 50%; box-shadow: 8px 8px 0 var(--shadow); overflow: hidden; }
+  .sun::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: 0; height: 26%; background: var(--green); border-top: 5px solid var(--ink); }
+  .hero-house { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hh-body { animation: rise 4s ease-in-out infinite; }
+  .hh-legs { transform-box: fill-box; transform-origin: 50% 100%; animation: grow 4s ease-in-out infinite; }
+  @keyframes rise { 0%, 15%, 100% { transform: translateY(0); } 40%, 85% { transform: translateY(-96px); } }
+  @keyframes grow { 0%, 15%, 100% { transform: scaleY(0); } 40%, 85% { transform: scaleY(1); } }
+  .hh-step { animation: step .5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
+  .hh-step.b { animation-delay: .5s; }
+  @keyframes step { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+  .hh-pupil { animation: look 4s ease-in-out infinite; }
+  @keyframes look { 0%,15%,100% { transform: translate(0,0); } 40%,85% { transform: translate(3px,3px); } }
+  .price-tag { position: absolute; right: 0; bottom: 4%; background: var(--pink); color: #fff; font-family: "Bungee", sans-serif; padding: 10px 16px; border: 4px solid var(--ink); border-radius: 16px; transform: rotate(8deg); box-shadow: 5px 5px 0 var(--shadow); font-size: 22px; text-align: center; line-height: 1.1; }
+  .price-tag small { display: block; font-family: "Fredoka", sans-serif; font-size: 13px; }
+  .bubble { position: absolute; left: 0; top: 4%; background: #fff; border: 4px solid var(--ink); border-radius: 18px 18px 18px 4px; padding: 6px 12px; font-family: "Bungee", sans-serif; font-size: 16px; box-shadow: 4px 4px 0 var(--shadow); transform: rotate(-6deg); }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 0 16px 20px; }
+  .stat { background: var(--card); border: 4px solid var(--ink); border-radius: 20px; padding: 14px; box-shadow: 5px 5px 0 var(--shadow); text-align: center; }
+  .stat:nth-child(odd) { transform: rotate(-1.5deg); } .stat:nth-child(even) { transform: rotate(1.5deg); }
+  .stat b { display: block; font-family: "Bungee", sans-serif; font-weight: 400; font-size: 34px; color: var(--purple); line-height: 1.1; }
+  .stat span { font-size: 15px; color: var(--muted); }
+
+  /* ---------- sections ---------- */
+  section { padding: 56px 0; }
+  .sec-title { font-size: clamp(32px, 5vw, 56px); margin: 0 0 10px; }
+  .sec-title .hl { color: var(--pink); }
+  .sec-title .gr { color: #1fa95c; }
+  .sec-sub { font-size: 20px; color: var(--muted); margin: 0 0 28px; max-width: 48ch; }
+
+  /* demo */
+  .box { background: var(--card); border: 5px solid var(--ink); border-radius: 28px; box-shadow: 10px 10px 0 var(--shadow); overflow: hidden; }
+  #world { display: block; width: 100%; height: auto; aspect-ratio: 900 / 500; background: #bdf3ff; }
+  .modes { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 5px solid var(--ink); }
+  .modes button {
+    font: inherit; font-family: "Bungee", sans-serif; font-size: 15px; color: var(--ink); background: var(--card);
+    border: 0; border-right: 4px solid var(--ink); padding: 12px 6px; cursor: pointer; transition: background .12s;
+    display: flex; flex-direction: column; align-items: center; gap: 2px; line-height: 1.1;
+  }
+  .modes button:last-child { border-right: 0; }
+  .modes button .em { font-size: 24px; }
+  .modes button:hover { background: #fff3c4; }
+  .modes button.on { background: var(--yellow); }
+  .modes button:focus-visible { outline: 4px solid var(--pink); outline-offset: -6px; }
+  .caption { border-top: 5px solid var(--ink); padding: 14px 18px; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .caption b { font-family: "Bungee", sans-serif; font-weight: 400; color: var(--pink); }
+  .caption span { color: var(--muted); }
+  .disclaimer { font-size: 13px; color: var(--muted); margin-top: 18px; }
+
+  /* feature cards */
+  .feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .feat { background: var(--card); border: 4px solid var(--ink); border-radius: 22px; padding: 22px; box-shadow: 7px 7px 0 var(--shadow); transition: transform .15s; }
+  .feat:nth-child(odd) { transform: rotate(-1.2deg); } .feat:nth-child(even) { transform: rotate(1.2deg); }
+  .feat:hover { transform: rotate(0) scale(1.04); }
+  .feat .ico { width: 64px; height: 64px; border-radius: 50%; border: 4px solid var(--ink); display: grid; place-items: center; font-size: 30px; margin-bottom: 12px; }
+  .feat h3 { font-size: 22px; margin: 0 0 8px; }
+  .feat p { margin: 0; }
+
+  /* fold / unfold */
+  .fold { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .fold .panel { background: var(--card); border: 4px solid var(--ink); border-radius: 24px; box-shadow: 8px 8px 0 var(--shadow); overflow: hidden; }
+  .fold .panel svg { display: block; width: 100%; height: auto; background: #bdf3ff; border-bottom: 4px solid var(--ink); }
+  .fold .panel div { padding: 18px 20px; }
+  .fold .panel h3 { font-size: 22px; margin-bottom: 6px; }
+  .fold .panel p { margin: 0; }
+
+  /* specs */
+  .scroll-x { overflow-x: auto; padding: 0 12px 12px 0; }
+  table { width: 100%; min-width: 480px; border-collapse: separate; border-spacing: 0; background: var(--card); border: 4px solid var(--ink); border-radius: 20px; overflow: hidden; box-shadow: 7px 7px 0 var(--shadow); }
+  td { padding: 12px 16px; border-bottom: 3px dashed #2a145033; vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { font-weight: 700; width: 36%; }
+  tr:nth-child(odd) td { background: #f0fff5; }
+
+  /* faq */
+  .faq { display: grid; gap: 14px; max-width: 820px; }
+  details { background: var(--card); border: 4px solid var(--ink); border-radius: 18px; box-shadow: 5px 5px 0 var(--shadow); padding: 4px 18px; }
+  summary { cursor: pointer; font-weight: 700; font-size: 19px; padding: 10px 0; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-family: "Bungee", sans-serif; color: var(--pink); }
+  details[open] summary::after { content: "−"; }
+  details p { margin: 0 0 14px; }
+
+  /* buy */
+  .buy { text-align: center; background: var(--green); border: 5px solid var(--ink); border-radius: 32px; padding: 44px 20px; box-shadow: 10px 10px 0 var(--shadow); }
+  .buy h2 { font-size: clamp(34px, 6vw, 64px); margin: 0 0 8px; color: #fff; text-shadow: 4px 4px 0 var(--ink); }
+  .buy p { font-size: 20px; margin: 0 auto 22px; max-width: 42ch; }
+  .buy .big-price { font-family: "Bungee", sans-serif; font-size: clamp(44px, 8.5vw, 90px); color: var(--yellow); text-shadow: 5px 5px 0 var(--ink); margin: 6px 0 4px; }
+  #buyMsg { min-height: 1.6em; margin-top: 18px; font-weight: 700; color: #fff; font-size: 20px; text-shadow: 2px 2px 0 var(--ink); }
+
+  footer { padding: 40px 0 60px; text-align: center; color: var(--muted); font-size: 14px; }
+  footer .links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin: 10px 0; font-weight: 600; }
+
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; padding-top: 10px; }
+    .hero-art { max-width: 340px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .feats, .fold { grid-template-columns: 1fr; }
+    .modes { grid-template-columns: repeat(3, 1fr); }
+    .modes button:nth-child(3) { border-right: 0; }
+    .modes button:nth-child(-n+3) { border-bottom: 4px solid var(--ink); }
+  }
+  @media (max-width: 600px) {
+    nav ul li:not(:first-child) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ticker"><span>🏠 NEW FROM LEEMA: THE WALKHOUSE 🏠 IT HAS SIX LEGS 🏠 FLOOD? IT STANDS UP 🏠 FIRE? IT WALKS AWAY 🏠 BORED? IT DANCES 🏠 YOUR NEIGHBORS WILL HAVE QUESTIONS 🏠 PLEASE CLOSE THE FRIDGE BEFORE WALKING 🏠</span></div>
+
+<header class="wrap">
+  <nav>
+    <a class="logo" href="index.html">leema!</a>
+    <ul>
+      <li><a href="index.html">← Home</a></li>
+      <li><a href="#demo">Watch it walk</a></li>
+      <li><a href="#why">Why legs?</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#buy">Get one</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="wrap hero">
+    <div>
+      <div class="sticker">🦵 6 legs 🦵 1 house 🦵</div>
+      <h1><span>Leema</span><span>Walkhouse</span></h1>
+      <p class="lead">It's a house. It has <b>six robot legs</b>. Most of the time they're folded up and it's just a normal house. But when there's a flood, a fire, or you just want a new view... <b>it stands up and walks.</b></p>
+      <div class="ctas">
+        <a class="btn" href="#buy">Get a Walkhouse</a>
+        <a class="btn alt" href="#demo">Watch it walk 🚶</a>
+      </div>
+      <div class="tiny">Fridge, couch, and goldfish all come with you. Goldfish has not been asked.</div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="sun"></div>
+      <svg class="hero-house" viewBox="0 0 400 400">
+        <!-- legs, anchored to the ground, stretch as the house rises -->
+        <g class="hh-legs">
+          <g stroke="#2a1450" stroke-width="12" stroke-linecap="round" fill="none">
+            <g class="hh-step"><path d="M135 230 L112 262 L126 326" stroke="#4b2a85"/></g>
+            <g class="hh-step b"><path d="M200 230 L212 262 L200 326" stroke="#4b2a85"/></g>
+            <g class="hh-step"><path d="M265 230 L290 262 L276 326" stroke="#4b2a85"/></g>
+            <path d="M135 230 L112 262 L126 326"/>
+            <path d="M200 230 L212 262 L200 326"/>
+            <path d="M265 230 L290 262 L276 326"/>
+          </g>
+          <g fill="#2ee6d6" stroke="#2a1450" stroke-width="4">
+            <ellipse cx="126" cy="328" rx="16" ry="7"/><ellipse cx="200" cy="328" rx="16" ry="7"/><ellipse cx="276" cy="328" rx="16" ry="7"/>
+          </g>
+        </g>
+        <!-- the house -->
+        <g class="hh-body">
+          <rect x="102" y="306" width="196" height="24" rx="8" fill="#4b2a85" stroke="#2a1450" stroke-width="5" transform="translate(0 -2)"/>
+          <rect x="120" y="200" width="160" height="106" fill="#ffd23f" stroke="#2a1450" stroke-width="6"/>
+          <path d="M100 204 L200 128 L300 204 Z" fill="#ff3d8b" stroke="#2a1450" stroke-width="6" stroke-linejoin="round"/>
+          <rect x="246" y="140" width="22" height="40" fill="#ff7db1" stroke="#2a1450" stroke-width="5"/>
+          <g font-family="Bungee, sans-serif" font-size="34" text-anchor="middle"><text x="203" y="191" fill="#2a1450">L</text><text x="200" y="188" fill="#fff">L</text></g>
+          <rect x="186" y="248" width="30" height="58" rx="4" fill="#2ee6d6" stroke="#2a1450" stroke-width="5"/>
+          <circle cx="208" cy="278" r="3" fill="#2a1450"/>
+          <circle cx="152" cy="240" r="19" fill="#fff" stroke="#2a1450" stroke-width="5"/>
+          <circle cx="250" cy="240" r="19" fill="#fff" stroke="#2a1450" stroke-width="5"/>
+          <circle class="hh-pupil" cx="155" cy="243" r="8" fill="#2a1450"/>
+          <circle class="hh-pupil" cx="253" cy="243" r="8" fill="#2a1450"/>
+        </g>
+      </svg>
+      <div class="bubble">STAND UP!</div>
+      <div class="price-tag">$399,999<small>(legs included)</small></div>
+    </div>
+  </div>
+
+  <div class="wrap stats">
+    <div class="stat"><b>6</b><span>folding robot legs</span></div>
+    <div class="stat"><b>2.5 m</b><span>tall mode (floods go under)</span></div>
+    <div class="stat"><b>0</b><span>boxes to pack when you move</span></div>
+    <div class="stat"><b>3</b><span>dance moves (more coming)</span></div>
+  </div>
+
+  <!-- DEMO -->
+  <section id="demo">
+    <div class="wrap">
+      <h2 class="sec-title">Watch it <span class="gr">walk!</span></h2>
+      <p class="sec-sub">Pick a button to see what the Walkhouse does. If you don't pick, it just keeps showing off on its own.</p>
+      <div class="box">
+        <canvas id="world" width="900" height="500" aria-label="Animation: the Leema Walkhouse, a house with six robot legs, unfolds its legs and walks, stands above a flood, walks away from a fire, swims across a lake, climbs a mountain, and dances."></canvas>
+        <div class="caption" aria-live="polite"><b id="capTitle">Move house</b><span id="capText">Unfold the legs and walk to a brand new spot. No packing!</span></div>
+        <div class="modes" id="modes">
+          <button type="button" data-scene="move"><span class="em">🚶</span>Move</button>
+          <button type="button" data-scene="flood"><span class="em">🌊</span>Flood</button>
+          <button type="button" data-scene="fire"><span class="em">🔥</span>Fire</button>
+          <button type="button" data-scene="swim"><span class="em">🏊</span>Swim</button>
+          <button type="button" data-scene="climb"><span class="em">⛰️</span>Climb</button>
+          <button type="button" data-scene="dance"><span class="em">💃</span>Dance</button>
+        </div>
+      </div>
+      <p class="disclaimer">No goldfish were harmed. The goldfish has seen things, though.</p>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section id="why">
+    <div class="wrap">
+      <h2 class="sec-title">Why does a house need <span class="hl">legs?!</span></h2>
+      <p class="sec-sub">Normal houses just sit there. Whatever happens, they stay put. The Walkhouse does something about it.</p>
+      <div class="feats">
+        <div class="feat"><div class="ico" style="background:#7fd3ff">🌊</div><h3>Floods</h3><p>Water coming? The Walkhouse stands up on its tall legs and the water goes right underneath. Your carpet stays dry. The fish are confused.</p></div>
+        <div class="feat"><div class="ico" style="background:var(--orange)">🔥</div><h3>Fires</h3><p>If there's a fire nearby, the Walkhouse gets up and walks somewhere safe. With everything inside. Including you, if you're home.</p></div>
+        <div class="feat"><div class="ico" style="background:var(--yellow)">🚚</div><h3>Moving</h3><p>Want to live by the beach this week? Just walk there. No boxes, no moving truck. Your address is wherever you parked.</p></div>
+        <div class="feat"><div class="ico" style="background:var(--cyan)">🏊</div><h3>Swimming</h3><p>Lake in the way? The Walkhouse floats and paddles across with all six legs. It's the doggy paddle, but for houses.</p></div>
+        <div class="feat"><div class="ico" style="background:#c9f27a">⛰️</div><h3>Mountains</h3><p>It climbs up hills and mountains and keeps the house nice and level the whole way. The view from the top is amazing.</p></div>
+        <div class="feat"><div class="ico" style="background:var(--pink)">💃</div><h3>Dancing</h3><p>When it's happy, it dances. It's happy a lot. Please hold onto something.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOLD -->
+  <section id="legs">
+    <div class="wrap">
+      <h2 class="sec-title">Legs in. <span class="hl">Legs out.</span></h2>
+      <p class="sec-sub">Most of the time the legs fold up underneath and it looks like a regular house. Your neighbors won't know. Until they do.</p>
+      <div class="fold">
+        <div class="panel">
+          <svg viewBox="0 0 400 220" aria-hidden="true">
+            <rect x="0" y="180" width="400" height="40" fill="#3ccf7a"/><line x1="0" y1="180" x2="400" y2="180" stroke="#2a1450" stroke-width="5"/>
+            <rect x="110" y="156" width="180" height="24" rx="8" fill="#4b2a85" stroke="#2a1450" stroke-width="5"/>
+            <rect x="126" y="76" width="148" height="80" fill="#ffd23f" stroke="#2a1450" stroke-width="5"/>
+            <path d="M106 80 L200 22 L294 80 Z" fill="#ff3d8b" stroke="#2a1450" stroke-width="5" stroke-linejoin="round"/>
+            <rect x="188" y="110" width="26" height="46" rx="3" fill="#2ee6d6" stroke="#2a1450" stroke-width="4"/>
+            <circle cx="156" cy="106" r="14" fill="#fff" stroke="#2a1450" stroke-width="4"/><circle cx="158" cy="109" r="6" fill="#2a1450"/>
+            <circle cx="244" cy="106" r="14" fill="#fff" stroke="#2a1450" stroke-width="4"/><circle cx="246" cy="109" r="6" fill="#2a1450"/>
+            <text x="320" y="70" font-family="Bungee, sans-serif" font-size="16" fill="#2a1450">zzz</text>
+          </svg>
+          <div><h3>Folded: house mode</h3><p>All six legs tuck up underneath. It sits on the ground like any other house. Very normal. Nothing to see here.</p></div>
+        </div>
+        <div class="panel">
+          <svg viewBox="0 0 400 220" aria-hidden="true">
+            <rect x="0" y="196" width="400" height="24" fill="#3ccf7a"/><line x1="0" y1="196" x2="400" y2="196" stroke="#2a1450" stroke-width="5"/>
+            <g stroke="#4b2a85" stroke-width="9" stroke-linecap="round" fill="none"><path d="M150 112 L128 150 L140 194"/><path d="M206 112 L222 150 L210 194"/><path d="M262 112 L288 150 L272 194"/></g>
+            <g stroke="#2a1450" stroke-width="9" stroke-linecap="round" fill="none"><path d="M140 112 L114 150 L124 194"/><path d="M200 112 L214 150 L198 194"/><path d="M260 112 L284 150 L268 194"/></g>
+            <rect x="120" y="92" width="160" height="22" rx="8" fill="#4b2a85" stroke="#2a1450" stroke-width="5"/>
+            <rect x="134" y="26" width="132" height="66" fill="#ffd23f" stroke="#2a1450" stroke-width="5"/>
+            <path d="M116 30 L200 -16 L284 30 Z" fill="#ff3d8b" stroke="#2a1450" stroke-width="5" stroke-linejoin="round" transform="translate(0 0)"/>
+            <circle cx="162" cy="54" r="12" fill="#fff" stroke="#2a1450" stroke-width="4"/><circle cx="165" cy="57" r="5" fill="#2a1450"/>
+            <circle cx="238" cy="54" r="12" fill="#fff" stroke="#2a1450" stroke-width="4"/><circle cx="241" cy="57" r="5" fill="#2a1450"/>
+            <text x="300" y="60" font-family="Bungee, sans-serif" font-size="18" fill="#ff3d8b" stroke="#2a1450" stroke-width="4" paint-order="stroke">STOMP!</text>
+          </svg>
+          <div><h3>Unfolded: walk mode</h3><p>Six legs pop out and lift the whole house up high. Three legs step at a time, so it's always standing on three. Steady like a bug!</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECS -->
+  <section id="specs">
+    <div class="wrap">
+      <h2 class="sec-title">Spec<span class="hl">s</span></h2>
+      <p class="sec-sub">We measured these by following it around with a tape measure. It walks faster than we do.</p>
+      <div class="scroll-x">
+        <table>
+          <tr><td>Name</td><td>Leema Walkhouse</td></tr>
+          <tr><td>Legs</td><td>6 (folding, robot, very strong)</td></tr>
+          <tr><td>Walking speed</td><td>4 mph. Your furniture stays put. Mostly.</td></tr>
+          <tr><td>Tall mode</td><td>2.5 meters up. Floodwater goes under.</td></tr>
+          <tr><td>Swimming</td><td>Yes. Six-leg doggy paddle.</td></tr>
+          <tr><td>Mountain climbing</td><td>Yes. The house stays level the whole way up.</td></tr>
+          <tr><td>Dance moves</td><td>The Stomp, The Wiggle, The Shimmy</td></tr>
+          <tr><td>Bedrooms</td><td>3 (they all come with you)</td></tr>
+          <tr><td>Windows</td><td>2 googly windows, so it can see where it's going</td></tr>
+          <tr><td>Mailbox</td><td>Follows behind on its own little legs</td></tr>
+          <tr><td>Neighbors</td><td>Will notice</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <h2 class="sec-title">Questions people <span class="hl">ask</span></h2>
+      <p class="sec-sub">People have a LOT of questions about a house with legs.</p>
+      <div class="faq">
+        <details><summary>Do I need to pack when I move?</summary><p>Nope! Everything inside comes with you. We do recommend closing the fridge. And maybe the toilet lid.</p></details>
+        <details><summary>Will my stuff fall over when it walks?</summary><p>The Walkhouse keeps the house level while it walks, even up mountains. Your cereal will stay in the bowl. Probably.</p></details>
+        <details><summary>What's my address now?</summary><p>Wherever you parked! The mail carrier has been informed. The mail carrier is tired.</p></details>
+        <details><summary>How does it know there's a flood or a fire?</summary><p>Sensors! It feels water coming and smells smoke, then it stands up all by itself. You can also just press the big "STAND UP" button in the kitchen.</p></details>
+        <details><summary>Can I go up a stair... I mean, can my house go up stairs?</summary><p>Yes, but it's a house, so it mostly goes up hills. For actual stairs inside, try the <a href="now.html">Leema Now</a> or the <a href="vac-neo.html">Vac Neo</a>.</p></details>
+        <details><summary>Does it dance by itself?</summary><p>Yes. When it's happy. You'll know. Everyone on the street will know.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUY -->
+  <section id="buy">
+    <div class="wrap">
+      <div class="buy">
+        <h2>Get a Walkhouse</h2>
+        <p>A house that comes with legs, dance moves, and zero moving trucks.</p>
+        <div class="big-price">$399,999</div>
+        <p>Delivery: it walks to you.</p>
+        <button class="btn" id="buyBtn" type="button">I want a house with legs!</button>
+        <div id="buyMsg" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <a class="logo" href="index.html" style="font-size:24px">leema!</a>
+  <div class="links"><a href="index.html">Leema home</a><a href="now.html">Now Vacuum</a><a href="vac-neo.html">Vac Neo</a></div>
+  <p>© 2026 Leema · leema.oddly-inc.com<br>The Walkhouse is a cartoon house on a website. It cannot actually walk. Yet.</p>
+</footer>
+
+<script>
+/* ---------- Buy button ---------- */
+(function () {
+  const btn = document.getElementById('buyBtn'), msg = document.getElementById('buyMsg');
+  const lines = [
+    "Ordered! Your Walkhouse is walking to you right now. Look out the window!",
+    "A second one?! They can hold hands while they walk.",
+    "Three houses! That's not a house, that's a walking neighborhood.",
+    "Okay, now they're doing a conga line down the street."
+  ];
+  let i = 0;
+  btn.addEventListener('click', () => { msg.textContent = lines[Math.min(i++, lines.length - 1)]; });
+})();
+
+/* =========================================================
+   Walkhouse world: a 6-legged house with a tripod gait
+   World coords: x to the right, y DOWN, ground baseline y = 0.
+   ========================================================= */
+(function () {
+  const cv = document.getElementById('world');
+  const ctx = cv.getContext('2d');
+  const VW = 900, VH = 500;
+  const INK = '#2a1450';
+  const Z = 0.8;                         // world zoom
+
+  const HIPS = [-74, 0, 74];             // hip x offsets along the house base
+  const L1 = 110, L2 = 110;              // leg segment lengths
+  const STEP = 58;                       // stride length
+  const SPEED = 120;                     // walking speed (px/s)
+
+  const capTitle = document.getElementById('capTitle');
+  const capText = document.getElementById('capText');
+  const buttons = [...document.querySelectorAll('#modes button')];
+
+  // ---------- scene definitions ----------
+  const flat = () => 0;
+  const smooth = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
+
+  const SCENES = {
+    move: {
+      title: 'Move house', text: 'Unfold the legs and walk to a brand new spot. No packing!',
+      sky: ['#bdf3ff', '#e9fbff'], ground: flat, start: 0,
+      script: [['say', 'Road trip!', '#ff3d8b'], ['stand', 150], ['walk', 1500], ['say', 'New view!', '#2ee6d6'], ['wait', .6], ['sit'], ['wait', 1.4]],
+      decor: drawMoveDecor
+    },
+    flood: {
+      title: 'Flood!', text: 'Water coming? It stands up tall and the flood goes right underneath.',
+      sky: ['#9fb3c8', '#d5e3ef'], ground: flat, start: 0, rain: true,
+      script: [['wait', .9], ['say', 'Uh oh...', '#2ee6d6'], ['stand', 205], ['flood', -170, 3.2], ['say', 'Still dry!', '#ffd23f'], ['wait', 1.8], ['flood', 30, 2.6], ['sit'], ['wait', 1.2]],
+      decor: drawFloodDecor
+    },
+    fire: {
+      title: 'Fire!', text: 'Smell smoke? It gets up and walks somewhere safe, with everything inside.',
+      sky: ['#ffc59b', '#ffe8c9'], ground: flat, start: 0, fire: true,
+      script: [['fire'], ['wait', .9], ['say', 'FIRE!', '#ff8a1f'], ['stand', 150], ['walk', 760], ['say', 'Phew! Safe!', '#2ee6d6'], ['wait', .5], ['sit'], ['wait', 1.4]],
+      decor: drawFireDecor
+    },
+    swim: {
+      title: 'Swim', text: 'Lake in the way? It floats and paddles across with all six legs.',
+      sky: ['#bdf3ff', '#e9fbff'], start: 0,
+      ground: x => x < 300 || x > 1200 ? 0 : 190 * smooth(Math.min(x - 300, 1200 - x) / 200),
+      water: x => (x > 290 && x < 1210) ? 0 : null,
+      script: [['say', 'Splash time!', '#2ee6d6'], ['stand', 150], ['walk', 1420], ['say', 'All dry!', '#ffd23f'], ['wait', .4], ['sit'], ['wait', 1.2]],
+      decor: drawSwimDecor
+    },
+    climb: {
+      title: 'Climb', text: 'It walks right up the mountain and keeps the house level the whole way.',
+      sky: ['#9fe3ff', '#e9fbff'], start: 0,
+      ground: x => x < 250 ? 0 : x < 1050 ? -340 * smooth((x - 250) / 800) : x < 1400 ? -340 : -340 + 340 * smooth((x - 1400) / 700),
+      script: [['say', 'Up we go!', '#ff3d8b'], ['stand', 150], ['walk', 1230], ['flag'], ['say', 'What a view!', '#ffd23f'], ['wait', 1.6], ['sit'], ['wait', 1.2]],
+      decor: drawClimbDecor
+    },
+    dance: {
+      title: 'Dance', text: 'When the Walkhouse is happy, it dances. It is happy a lot.',
+      sky: ['#2a1450', '#4b2a85'], ground: flat, start: 0, night: true,
+      script: [['disco'], ['stand', 140], ['say', 'DANCE PARTY!', '#ff3d8b'], ['dance', 5.2], ['say', 'Ta-da!', '#ffd23f'], ['sit'], ['wait', 1.4]],
+      decor: drawDanceDecor
+    }
+  };
+  const ORDER = ['move', 'flood', 'fire', 'swim', 'climb', 'dance'];
+
+  // ---------- state ----------
+  let scene, sceneKey, step, stepT, T;
+  const house = { x: 0, y: 0, clear: 0, clearTarget: 0, phase: 0, walking: false, swimming: false, swimK: 0, dance: 0, dancing: false, tilt: 0, look: 1, squash: 0 };
+  let feet = [];          // 6 feet: {x, y}
+  let words = [], drops = [], flames = [], smoke = [], notes = [], splashes = [], fishes = [];
+  let floodLevel = 30, floodFrom = 30, floodTo = 30, floodDur = 1, floodT = 0;
+  let fireOn = false, fireFront = -260, flagUp = 0, discoOn = 0;
+  let cam = { x: 0, y: -160 };
+  let fade = 1, fadeDir = 0, nextKey = null, auto = true;
+
+  function groundAt(x) { return scene.ground(x); }
+  function waterAt(x) {
+    if (scene.water) return scene.water(x);
+    if (sceneKey === 'flood' && floodLevel < 0) return floodLevel;
+    return null;
+  }
+
+  function loadScene(key) {
+    sceneKey = key; scene = SCENES[key];
+    step = 0; stepT = 0; T = 0;
+    house.x = scene.start; house.clear = 0; house.clearTarget = 0; house.phase = 0;
+    house.walking = false; house.swimming = false; house.swimK = 0; house.dancing = false; house.dance = 0; house.tilt = 0; house.squash = 0;
+    house.y = groundAt(house.x);
+    feet = [];
+    for (let s = 0; s < 2; s++) for (let i = 0; i < 3; i++) feet.push({ x: house.x + HIPS[i] + (s ? 12 : 0), y: groundAt(house.x + HIPS[i]) });
+    words = []; drops = []; flames = []; smoke = []; notes = []; splashes = []; fishes = [];
+    floodLevel = 30; floodFrom = floodTo = 30; fireOn = false; fireFront = -260; flagUp = 0; discoOn = 0;
+    cam.x = house.x + 100; cam.y = groundAt(house.x) - 116;
+    capTitle.textContent = scene.title; capText.textContent = scene.text;
+    buttons.forEach(b => b.classList.toggle('on', b.dataset.scene === key));
+  }
+
+  function say(text, color) { words.push({ text, color, x: house.x, y: house.y - house.clear - 250, t: 0, rot: (Math.random() - .5) * .3 }); }
+
+  // ---------- script runner ----------
+  function runScript(dt) {
+    const cmd = scene.script[step];
+    if (!cmd) { if (!fadeDir) { fadeDir = -1; nextKey = auto ? ORDER[(ORDER.indexOf(sceneKey) + 1) % ORDER.length] : sceneKey; } return; }
+    stepT += dt;
+    let done = false;
+    switch (cmd[0]) {
+      case 'say': say(cmd[1], cmd[2]); done = true; break;
+      case 'wait': done = stepT >= cmd[1]; break;
+      case 'stand':
+        house.clearTarget = cmd[1];
+        if (stepT < dt * 1.5) { house.squash = .6; words.push({ text: 'click-clack', color: '#fff', x: house.x + 120, y: house.y - 40, t: 0, rot: .1, small: true }); }
+        done = Math.abs(house.clear - house.clearTarget) < 4; break;
+      case 'sit':
+        house.clearTarget = 0; house.walking = false;
+        done = house.clear < 2;
+        if (done) { house.squash = .8; puff(house.x, house.y); }
+        break;
+      case 'walk': {
+        house.walking = true;
+        const dir = Math.sign(cmd[1] - house.x) || 1;
+        house.look = dir;
+        const sp = SPEED * (house.swimming ? .7 : 1) * Math.min(1, stepT * 2);
+        const dx = Math.min(Math.abs(cmd[1] - house.x), sp * dt);
+        house.x += dx * dir; house.phase += dx / (STEP * 2);
+        if (Math.abs(cmd[1] - house.x) < .5) { house.walking = false; done = true; }
+        break;
+      }
+      case 'flood':
+        if (stepT < dt * 1.5) { floodFrom = floodLevel; floodTo = cmd[1]; floodDur = cmd[2]; }
+        floodLevel = floodFrom + (floodTo - floodFrom) * smooth(stepT / floodDur);
+        done = stepT >= floodDur; break;
+      case 'fire': fireOn = true; done = true; break;
+      case 'flag': flagUp = .001; done = true; break;
+      case 'disco': discoOn = .001; done = true; break;
+      case 'dance':
+        house.dancing = true;
+        if (Math.random() < dt * 5) notes.push({ x: house.x + (Math.random() - .5) * 240, y: house.y - house.clear - 200, t: 0, c: ['#ffd23f', '#2ee6d6', '#ff3d8b', '#3ccf7a'][Math.floor(Math.random() * 4)], s: Math.random() < .5 ? '♪' : '♫' });
+        if (stepT >= cmd[1]) { house.dancing = false; done = true; }
+        break;
+    }
+    if (done) { step++; stepT = 0; }
+  }
+
+  function puff(x, y) {
+    for (let k = 0; k < 14; k++) { const d = k % 2 ? 1 : -1; smoke.push({ x: x + d * 110, y: y - 4, vx: d * (40 + Math.random() * 120), vy: -20 - Math.random() * 50, r: 7 + Math.random() * 8, t: 0, life: .7, dust: true }); }
+  }
+
+  // ---------- update ----------
+  function update(dt) {
+    T += dt;
+    runScript(dt);
+
+    // legs extend/retract smoothly
+    const prevClear = house.clear;
+    house.clear += (house.clearTarget - house.clear) * (1 - Math.exp(-dt * 3.2));
+    if (Math.abs(house.clear - house.clearTarget) < .5) house.clear = house.clearTarget;
+    house.squash = Math.max(0, house.squash - dt * 3);
+
+    // where the house body sits: average ground under the hips, minus leg height
+    const g = (groundAt(house.x - 74) + groundAt(house.x) + groundAt(house.x + 74)) / 3;
+    let y = g - house.clear;
+    if (house.walking && !house.swimming) y += Math.sin(house.phase * Math.PI * 4) * 2.5;
+    if (house.dancing) { house.dance += dt; y -= Math.abs(Math.sin(house.dance * 6)) * 22; }
+    // floating: if the water is deep, the house floats instead
+    const w = waterAt(house.x);
+    const floatY = w === null ? null : w + 14 + Math.sin(T * 2.4) * 3;
+    const wantSwim = floatY !== null && y > floatY && house.clear > 20 && !!scene.water;
+    house.swimK += ((wantSwim ? 1 : 0) - house.swimK) * (1 - Math.exp(-dt * 4));
+    house.swimming = house.swimK > .5;
+    if (floatY !== null && wantSwim) y = Math.min(y, floatY);
+    house.y += (y - house.y) * (1 - Math.exp(-dt * (house.dancing ? 20 : 10)));
+    if (wantSwim && Math.random() < dt * 3 && house.walking) splashes.push({ x: house.x + (Math.random() - .5) * 220, y: w, t: 0 });
+    house.tilt = house.dancing ? Math.sin(house.dance * 3) * .08 : house.swimming ? Math.sin(T * 1.7) * .03 : house.tilt * .9;
+
+    // feet
+    feet.forEach((f, i) => {
+      const side = i < 3 ? 0 : 1, leg = i % 3;
+      const hipX = house.x + HIPS[leg] + side * 12;
+      const group = (leg + side) % 2;                     // tripod gait: alternate groups
+      let tx, ty;
+      if (house.swimK > .05) {
+        // paddle in little circles
+        const a = T * 7 + group * Math.PI + leg * .6;
+        const px = hipX + Math.cos(a) * 34 * house.look;
+        const py = house.y + 92 + Math.sin(a) * 22;
+        const q = ((house.phase + group * .5) % 1 + 1) % 1;
+        const wx = hipX + (q < .5 ? STEP / 2 - 2 * STEP * q : -STEP / 2 + (q - .5) * 2 * STEP) * house.look;
+        tx = px * house.swimK + wx * (1 - house.swimK);
+        ty = py * house.swimK + (groundAt(wx)) * (1 - house.swimK);
+      } else if (house.dancing) {
+        const kick = Math.max(0, Math.sin(house.dance * 6 + group * Math.PI));
+        tx = hipX + (leg - 1) * 14;
+        ty = groundAt(tx) - kick * 46;
+      } else {
+        const q = ((house.phase + group * .5) % 1 + 1) % 1;
+        let off, lift = 0;
+        if (q < .5) off = STEP / 2 - 2 * STEP * q;                       // planted: foot stays still in the world
+        else { off = -STEP / 2 + (q - .5) * 2 * STEP; lift = Math.sin(Math.PI * (q - .5) * 2) * 34; }
+        if (!house.walking) lift = 0;
+        tx = hipX + off * house.look;
+        ty = groundAt(tx) - lift;
+      }
+      // when folded the feet tuck up under the house
+      const fold = Math.min(1, house.clear / 60);
+      tx = hipX + (tx - hipX) * fold;
+      ty = house.y + (ty - house.y) * fold;
+      const k = 1 - Math.exp(-dt * 30);
+      const wasLifted = f.y < ty - 8;
+      f.x += (tx - f.x) * k; f.y += (ty - f.y) * k;
+      if (house.walking && !house.swimming && wasLifted && Math.abs(f.y - ty) < 2 && Math.random() < .3 && i < 3) {
+        smoke.push({ x: f.x, y: f.y, vx: (Math.random() - .5) * 60, vy: -20, r: 5, t: 0, life: .4, dust: true });
+      }
+    });
+
+    // rain
+    if (scene.rain && step >= 1 && (step < 7)) {
+      for (let k = 0; k < 6; k++) drops.push({ x: cam.x + (Math.random() - .5) * VW / Z * 1.3, y: cam.y - VH / Z * .6, t: 0 });
+    }
+    drops.forEach(d => { d.t += dt; d.y += 900 * dt; d.x -= 120 * dt; });
+    drops = drops.filter(d => d.t < 1.2);
+
+    // fire spreads slowly to the right
+    if (fireOn) {
+      fireFront += dt * 75;
+      for (let k = 0; k < 4; k++) {
+        const fx = -330 + Math.random() * (fireFront + 330);
+        flames.push({ x: fx, y: groundAt(fx), t: 0, life: .5 + Math.random() * .5, s: 10 + Math.random() * 16, vx: (Math.random() - .5) * 20 });
+      }
+      if (Math.random() < dt * 14) smoke.push({ x: -300 + Math.random() * (fireFront + 300), y: -60, vx: 30, vy: -60, r: 18, t: 0, life: 2.5 });
+    }
+    flames.forEach(f => { f.t += dt; f.y -= 70 * dt; f.x += f.vx * dt; });
+    flames = flames.filter(f => f.t < f.life);
+    smoke.forEach(s => { s.t += dt; s.x += s.vx * dt; s.y += s.vy * dt; if (s.dust) { s.vx *= .94; s.vy *= .94; } });
+    smoke = smoke.filter(s => s.t < s.life);
+    notes.forEach(n => { n.t += dt; n.y -= 60 * dt; n.x += Math.sin(n.t * 5) * 30 * dt; });
+    notes = notes.filter(n => n.t < 1.6);
+    splashes.forEach(s => s.t += dt); splashes = splashes.filter(s => s.t < .6);
+    words.forEach(w => { w.t += dt; w.y -= 22 * dt; });
+    words = words.filter(w => w.t < 1.4);
+    if (flagUp) flagUp = Math.min(1, flagUp + dt * 2);
+    if (discoOn) discoOn = Math.min(1, discoOn + dt * 1.5);
+
+    // camera
+    const k = 1 - Math.exp(-dt * 2.5);
+    cam.x += (house.x + 100 * house.look - cam.x) * k;
+    const cy = house.y + (house.clear - 232) / 2 + 10;   // keep the whole house + legs in view
+    cam.y += (cy - cam.y) * k;
+
+    // fading between scenes
+    if (fadeDir === -1) { fade -= dt * 2.5; if (fade <= 0) { fade = 0; fadeDir = 1; loadScene(nextKey); } }
+    else if (fadeDir === 1) { fade += dt * 2.5; if (fade >= 1) { fade = 1; fadeDir = 0; } }
+  }
+
+  // ---------- drawing helpers ----------
+  function rr(x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); }
+  function tri(x1, y1, x2, y2, x3, y3) { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.lineTo(x3, y3); ctx.closePath(); }
+  function viewL() { return cam.x - VW / 2 / Z - 40; }
+  function viewR() { return cam.x + VW / 2 / Z + 40; }
+
+  function drawTree(x, y, s, burning) {
+    ctx.fillStyle = '#8a5a2b'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
+    rr(x - 9 * s, y - 60 * s, 18 * s, 60 * s, 4); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = burning ? '#7a4a2a' : '#3ccf7a';
+    ctx.beginPath(); ctx.arc(x, y - 78 * s, 38 * s, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x - 26 * s, y - 60 * s, 24 * s, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x + 26 * s, y - 60 * s, 24 * s, 0, 7); ctx.fill(); ctx.stroke();
+  }
+  function drawLittleHouse(x, y, wall, roof) {
+    ctx.strokeStyle = INK; ctx.lineWidth = 4;
+    ctx.fillStyle = wall; ctx.fillRect(x - 50, y - 70, 100, 70); ctx.strokeRect(x - 50, y - 70, 100, 70);
+    ctx.fillStyle = roof; tri(x - 62, y - 68, x, y - 112, x + 62, y - 68); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#bdf3ff'; ctx.fillRect(x - 34, y - 52, 22, 20); ctx.strokeRect(x - 34, y - 52, 22, 20);
+    ctx.fillStyle = INK; ctx.fillRect(x + 10, y - 40, 22, 40);
+  }
+  function drawCloud(x, y, s, c) {
+    ctx.fillStyle = c || '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(x, y, 26 * s, 0, 7); ctx.arc(x + 30 * s, y - 12 * s, 30 * s, 0, 7); ctx.arc(x + 62 * s, y, 24 * s, 0, 7); ctx.fill();
+    rr(x - 20 * s, y - 4 * s, 104 * s, 26 * s, 12 * s); ctx.fill();
+  }
+  function drawSign(x, y, text, bg) {
+    ctx.fillStyle = INK; ctx.fillRect(x - 4, y - 70, 8, 70);
+    ctx.font = '15px Bungee, sans-serif';
+    const w = ctx.measureText(text).width + 24;
+    rr(x - w / 2, y - 104, w, 36, 8); ctx.fillStyle = bg; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, x, y - 86);
+  }
+
+  // ---------- scene decor (drawn behind the house) ----------
+  function drawMoveDecor() {
+    drawLittleHouse(-330, 0, '#ffb3cf', '#7b3cff');
+    drawLittleHouse(-560, 0, '#c9f27a', '#ff8a1f');
+    drawSign(-170, 0, 'OLD SPOT', '#7b3cff');
+    [380, 560, 820, 1010].forEach((x, i) => drawTree(x, 0, i % 2 ? .9 : 1.1));
+    // beach
+    ctx.fillStyle = '#ffe08a'; ctx.fillRect(1250, -2, 1200, 400);
+    ctx.fillStyle = '#4fc3f7'; ctx.fillRect(1900, 6, 900, 400);
+    ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(1900, 6); ctx.lineTo(2800, 6); ctx.stroke();
+    // palm tree
+    ctx.strokeStyle = '#8a5a2b'; ctx.lineWidth = 14; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(1760, 0); ctx.quadraticCurveTo(1780, -90, 1745, -170); ctx.stroke();
+    ctx.fillStyle = '#3ccf7a'; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+    for (let a = 0; a < 5; a++) { ctx.save(); ctx.translate(1745, -170); ctx.rotate(-2.6 + a * .65); ctx.beginPath(); ctx.ellipse(40, 0, 44, 12, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
+    // umbrella
+    ctx.fillStyle = INK; ctx.fillRect(1660, -90, 5, 90);
+    ctx.fillStyle = '#ff3d8b'; ctx.beginPath(); ctx.arc(1662, -88, 50, Math.PI, 0); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.moveTo(1662, -88); ctx.arc(1662, -88, 50, Math.PI * 1.33, Math.PI * 1.66); ctx.fill();
+    drawSign(1520, 0, 'BEACH!', '#ff3d8b');
+    // sun
+    ctx.fillStyle = '#ffd23f'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(cam.x + 300, cam.y - 200, 40, 0, 7); ctx.fill(); ctx.stroke();
+  }
+  function drawFloodDecor() {
+    drawLittleHouse(-380, 0, '#c9f27a', '#7b3cff');
+    drawLittleHouse(420, 0, '#ffb3cf', '#ff8a1f');
+    drawTree(-200, 0, 1); drawTree(250, 0, .9);
+    for (let i = 0; i < 4; i++) drawCloud(cam.x - 380 + i * 230 + Math.sin(T + i) * 10, cam.y - 230 + (i % 2) * 20, 1.1, '#e4e9ef');
+  }
+  function drawFireDecor() {
+    drawTree(-300, 0, 1.1, fireOn); drawTree(-120, 0, .9, fireOn && fireFront > -120);
+    drawTree(1000, 0, 1); drawTree(1150, 0, .8);
+    drawSign(900, 0, 'SAFE ZONE', '#3ccf7a');
+  }
+  function drawSwimDecor() {
+    drawTree(-220, 0, 1); drawTree(1500, 0, 1.1);
+    drawSign(160, 0, 'LAKE AHEAD', '#2bb7d6');
+    for (let i = 0; i < 3; i++) drawCloud(cam.x - 300 + i * 260, cam.y - 220 + (i % 2) * 24, .9);
+  }
+  function drawClimbDecor() {
+    // big background mountains
+    ctx.fillStyle = '#b9a8ff'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
+    tri(cam.x * .6 - 300, 200, cam.x * .6 + 50, -520, cam.x * .6 + 420, 200); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fff'; tri(cam.x * .6 - 25, -360, cam.x * .6 + 50, -520, cam.x * .6 + 125, -360); ctx.fill(); ctx.stroke();
+    drawTree(80, 0, 1); drawTree(-120, 0, .8);
+    drawTree(520, groundAt(520), .8); drawTree(760, groundAt(760), .7);
+    // snow on the peak
+    for (let x = 1050; x < 1400; x += 40) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, -340, 14, Math.PI, 0); ctx.fill(); }
+    for (let i = 0; i < 3; i++) drawCloud(400 + i * 420, -230 - (i % 2) * 60, .9);
+    if (flagUp) {
+      const fx = 1330, fy = -340;
+      ctx.fillStyle = INK; ctx.fillRect(fx - 3, fy - 110 * flagUp, 6, 110 * flagUp);
+      ctx.fillStyle = '#ff3d8b'; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(fx + 3, fy - 110 * flagUp); ctx.lineTo(fx + 63 + Math.sin(T * 6) * 5, fy - 95 * flagUp); ctx.lineTo(fx + 3, fy - 80 * flagUp); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = '14px Bungee, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('L', fx + 24, fy - 95 * flagUp);
+    }
+  }
+  function drawDanceDecor() {
+    // stars
+    ctx.fillStyle = '#fff';
+    for (let i = 0; i < 40; i++) { const x = cam.x - 600 + ((i * 137) % 1200), y = cam.y - 300 + ((i * 71) % 240); ctx.globalAlpha = .4 + .6 * Math.abs(Math.sin(T * 2 + i)); ctx.fillRect(x, y, 3, 3); }
+    ctx.globalAlpha = 1;
+    // disco ball + light beams
+    if (discoOn) {
+      const bx = house.x, by = cam.y - 300 + 120 * discoOn;
+      const cols = ['#ff3d8b', '#ffd23f', '#2ee6d6', '#3ccf7a', '#7b3cff'];
+      for (let i = 0; i < 5; i++) {
+        const a = T * 1.5 + i * 1.25;
+        ctx.fillStyle = cols[i]; ctx.globalAlpha = .18;
+        tri(bx, by, bx + Math.cos(a) * 600 - 60, by + 500, bx + Math.cos(a) * 600 + 60, by + 500); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(bx, by - 200); ctx.lineTo(bx, by - 26); ctx.stroke();
+      ctx.fillStyle = '#d6dbe6'; ctx.beginPath(); ctx.arc(bx, by, 26, 0, 7); ctx.fill(); ctx.stroke();
+      for (let i = 0; i < 8; i++) { ctx.fillStyle = cols[(i + Math.floor(T * 6)) % 5]; ctx.fillRect(bx - 18 + (i % 4) * 9, by - 10 + Math.floor(i / 4) * 10, 7, 7); }
+    }
+    drawLittleHouse(-420, 0, '#ffb3cf', '#7b3cff');
+    drawLittleHouse(430, 0, '#c9f27a', '#ff8a1f');
+  }
+
+  // ---------- ground + water ----------
+  function drawGround() {
+    const l = viewL(), r = viewR();
+    ctx.beginPath(); ctx.moveTo(l, 1200);
+    for (let x = l; x <= r; x += 8) ctx.lineTo(x, groundAt(x));
+    ctx.lineTo(r, 1200); ctx.closePath();
+    ctx.fillStyle = sceneKey === 'dance' ? '#2b8a55' : sceneKey === 'climb' ? '#7fbf6a' : '#3ccf7a';
+    ctx.fill();
+    ctx.strokeStyle = INK; ctx.lineWidth = 5;
+    ctx.beginPath(); for (let x = l; x <= r; x += 8) { const y = groundAt(x); if (x === l) ctx.moveTo(x, y); else ctx.lineTo(x, y); } ctx.stroke();
+    // dirt layer
+    ctx.beginPath(); for (let x = l; x <= r; x += 8) { const y = groundAt(x) + 34; if (x === l) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+    for (let x = r; x >= l; x -= 8) ctx.lineTo(x, 1200);
+    ctx.closePath(); ctx.fillStyle = '#c98a4b'; ctx.fill();
+    ctx.strokeStyle = '#a86e36'; ctx.lineWidth = 3; ctx.beginPath(); for (let x = l; x <= r; x += 8) { const y = groundAt(x) + 34; if (x === l) ctx.moveTo(x, y); else ctx.lineTo(x, y); } ctx.stroke();
+  }
+  function drawWater(front) {
+    const l = viewL(), r = viewR();
+    // find stretches where there is water above the ground, then fill between surface and ground
+    const segs = []; let cur = null;
+    for (let x = l; x <= r + 6; x += 6) {
+      const w = waterAt(x), wet = w !== null && groundAt(x) > w;
+      if (wet) { if (!cur) { cur = []; segs.push(cur); } cur.push([x, w + Math.sin(x * .04 + T * 3) * 3, groundAt(x)]); }
+      else cur = null;
+    }
+    ctx.save();
+    segs.forEach(seg => {
+      ctx.beginPath();
+      seg.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+      for (let i = seg.length - 1; i >= 0; i--) ctx.lineTo(seg[i][0], seg[i][2] + 2);
+      ctx.closePath();
+      ctx.fillStyle = front ? 'rgba(79,195,247,.5)' : '#3aa7e0';
+      ctx.fill();
+      if (front) {
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath();
+        seg.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+        ctx.stroke();
+      }
+    });
+    ctx.restore();
+  }
+
+  // ---------- the Walkhouse ----------
+  function ik(hx, hy, fx, fy, bend) {
+    let dx = fx - hx, dy = fy - hy, d = Math.hypot(dx, dy);
+    const max = L1 + L2 - 1;
+    if (d > max) { fx = hx + dx / d * max; fy = hy + dy / d * max; dx = fx - hx; dy = fy - hy; d = max; }
+    d = Math.max(d, 1);
+    const a = (L1 * L1 - L2 * L2 + d * d) / (2 * d);
+    const h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
+    const ux = dx / d, uy = dy / d;
+    let kx = hx + ux * a, ky = hy + uy * a;
+    let nx = -uy, ny = ux;
+    if (nx * bend < 0) { nx = -nx; ny = -ny; }
+    return { kx: kx + nx * h, ky: ky + ny * h, fx, fy };
+  }
+  function drawLegs(far) {
+    const s = far ? 1 : 0;
+    for (let leg = 0; leg < 3; leg++) {
+      const f = feet[s * 3 + leg];
+      const hx = house.x + HIPS[leg] + s * 12 + house.tilt * 0, hy = house.y - 10 - s * 6;
+      const bend = leg === 0 ? -1 : leg === 2 ? 1 : house.look;
+      const p = ik(hx, hy, f.x, f.y, bend);
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.strokeStyle = INK; ctx.lineWidth = far ? 15 : 17;
+      ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(p.kx, p.ky); ctx.lineTo(p.fx, p.fy); ctx.stroke();
+      ctx.strokeStyle = far ? '#5a3fa0' : '#7b3cff'; ctx.lineWidth = far ? 8 : 10;
+      ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(p.kx, p.ky); ctx.lineTo(p.fx, p.fy); ctx.stroke();
+      // knee joint + foot
+      ctx.fillStyle = far ? '#c9a640' : '#ffd23f'; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(p.kx, p.ky, far ? 7 : 8, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = far ? '#22a99e' : '#2ee6d6';
+      ctx.beginPath(); ctx.ellipse(p.fx, p.fy - 3, 16, 7, 0, 0, 7); ctx.fill(); ctx.stroke();
+    }
+  }
+  function drawHouse() {
+    const sq = house.squash;
+    ctx.save();
+    ctx.translate(house.x, house.y);
+    ctx.rotate(house.tilt);
+    ctx.scale(1 + sq * .08, 1 - sq * .1);
+    ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.lineJoin = 'round';
+    // base (where the legs live)
+    rr(-118, -24, 236, 26, 9); ctx.fillStyle = '#4b2a85'; ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ffd23f'; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.arc(i * 44, -11, 4, 0, 7); ctx.fill(); }
+    // walls
+    ctx.fillStyle = '#ffd23f'; ctx.fillRect(-98, -146, 196, 122); ctx.strokeRect(-98, -146, 196, 122);
+    // siding lines
+    ctx.strokeStyle = '#e8b81f'; ctx.lineWidth = 3;
+    for (let y = -126; y < -30; y += 20) { ctx.beginPath(); ctx.moveTo(-94, y); ctx.lineTo(94, y); ctx.stroke(); }
+    ctx.strokeStyle = INK; ctx.lineWidth = 5;
+    // chimney
+    ctx.fillStyle = '#ff7db1'; ctx.fillRect(48, -218, 28, 50); ctx.strokeRect(48, -218, 28, 50);
+    // roof
+    ctx.fillStyle = '#ff3d8b'; tri(-122, -142, 0, -232, 122, -142); ctx.fill(); ctx.stroke();
+    // Leema L on the roof
+    ctx.font = '40px Bungee, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = INK; ctx.fillText('L', 3, -170); ctx.fillStyle = '#fff'; ctx.fillText('L', 0, -173);
+    // door
+    rr(-18, -94, 36, 70, 5); ctx.fillStyle = '#2ee6d6'; ctx.fill(); ctx.stroke();
+    ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(10, -58, 3.5, 0, 7); ctx.fill();
+    // googly-eye windows
+    const ex = house.look * 5, ey = house.clear > 40 ? 4 : 1;
+    [-58, 58].forEach(wx => {
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(wx, -96, 24, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(wx + ex + (house.dancing ? Math.sin(house.dance * 9) * 5 : 0), -96 + ey, 10, 0, 7); ctx.fill();
+    });
+    // goldfish bowl visible in the door window (tiny)
+    ctx.restore();
+  }
+
+  function drawParticles() {
+    // chimney smoke when walking
+    smoke.forEach(s => {
+      const k = s.t / s.life;
+      ctx.globalAlpha = (1 - k) * (s.dust ? .9 : .5);
+      ctx.fillStyle = s.dust ? '#fff' : '#6b6b7a';
+      ctx.strokeStyle = s.dust ? INK : 'transparent'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r * (1 + k * 1.5), 0, 7); ctx.fill(); if (s.dust) ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
+    flames.forEach(f => {
+      const k = f.t / f.life;
+      ctx.fillStyle = k < .3 ? '#ffd23f' : k < .6 ? '#ff8a1f' : '#ff3d3d';
+      ctx.globalAlpha = 1 - k;
+      ctx.beginPath(); ctx.moveTo(f.x - f.s * (1 - k), f.y); ctx.quadraticCurveTo(f.x, f.y - f.s * 2.4 * (1 - k * .5), f.x + f.s * (1 - k), f.y); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  function drawFront() {
+    drops.forEach(d => { ctx.strokeStyle = 'rgba(42,20,80,.35)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 5, d.y + 16); ctx.stroke(); });
+    splashes.forEach(s => {
+      const k = s.t / .6; ctx.globalAlpha = 1 - k; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(s.x, s.y, 10 + k * 30, 4 + k * 6, 0, 0, 7); ctx.stroke(); ctx.globalAlpha = 1;
+    });
+    notes.forEach(n => {
+      ctx.globalAlpha = 1 - n.t / 1.6; ctx.font = '30px Bungee, sans-serif'; ctx.textAlign = 'center';
+      ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.strokeText(n.s, n.x, n.y); ctx.fillStyle = n.c; ctx.fillText(n.s, n.x, n.y);
+    });
+    ctx.globalAlpha = 1;
+    // fish in the flood
+    if (sceneKey === 'flood' && floodLevel < -60) {
+      for (let i = 0; i < 3; i++) {
+        const fx = house.x - 260 + ((T * 50 + i * 190) % 560), fy = floodLevel + 50 + i * 30;
+        ctx.fillStyle = ['#ff8a1f', '#ffd23f', '#ff3d8b'][i]; ctx.strokeStyle = INK; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.ellipse(fx, fy, 14, 8, 0, 0, 7); ctx.fill(); ctx.stroke();
+        tri(fx - 12, fy, fx - 24, fy - 8, fx - 24, fy + 8); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(fx + 6, fy - 2, 2, 0, 7); ctx.fill();
+      }
+    }
+    words.forEach(w => {
+      const s = w.t < .15 ? .4 + w.t / .15 * .6 : 1;
+      ctx.save(); ctx.translate(w.x, w.y); ctx.rotate(w.rot); ctx.scale(s, s);
+      ctx.globalAlpha = w.t > 1.1 ? (1.4 - w.t) / .3 : 1;
+      ctx.font = (w.small ? 16 : 32) + 'px Bungee, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round'; ctx.lineWidth = w.small ? 5 : 8; ctx.strokeStyle = INK; ctx.strokeText(w.text, 0, 0);
+      ctx.fillStyle = w.color; ctx.fillText(w.text, 0, 0);
+      ctx.restore();
+    });
+  }
+
+  function render() {
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    const g = ctx.createLinearGradient(0, 0, 0, VH);
+    g.addColorStop(0, scene.sky[0]); g.addColorStop(1, scene.sky[1]);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
+    ctx.save();
+    ctx.translate(VW / 2, VH / 2); ctx.scale(Z, Z); ctx.translate(-cam.x, -cam.y);
+    scene.decor();
+    drawGround();
+    if (scene.water) drawWater(false);
+    drawParticles();
+    // shadow under the house
+    const gy = groundAt(house.x);
+    if (!house.swimming && waterAt(house.x) === null) {
+      ctx.fillStyle = 'rgba(42,20,80,.22)';
+      ctx.beginPath(); ctx.ellipse(house.x, gy + 4, 130 - Math.min(40, house.clear * .2), 10, 0, 0, 7); ctx.fill();
+    }
+    drawLegs(true);
+    drawHouse();
+    drawLegs(false);
+    if (scene.water || (sceneKey === 'flood' && floodLevel < 0)) drawWater(true);
+    drawFront();
+    ctx.restore();
+    // scene badge
+    ctx.font = '16px Bungee, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    const label = (buttons.find(b => b.dataset.scene === sceneKey).querySelector('.em').textContent) + ' ' + scene.title.toUpperCase();
+    const w = ctx.measureText(label).width + 26;
+    rr(14, 14, w, 34, 10); ctx.fillStyle = INK; ctx.fill();
+    ctx.fillStyle = '#ffd23f'; ctx.fillText(label, 27, 32);
+    if (fade < 1) { ctx.fillStyle = `rgba(255,246,214,${1 - fade})`; ctx.fillRect(0, 0, VW, VH); }
+  }
+
+  // ---------- buttons ----------
+  buttons.forEach(b => b.addEventListener('click', () => {
+    auto = true;                         // keep auto-playing after the chosen one
+    nextKey = b.dataset.scene;
+    if (fadeDir === 0) fadeDir = -1;
+    else if (fadeDir === 1) { fade = 1; fadeDir = -1; }
+  }));
+
+  // ---------- sizing + loop ----------
+  let scale = 1;
+  function resize() { const dpr = Math.min(2, window.devicePixelRatio || 1); scale = (cv.clientWidth || VW) * dpr / VW; cv.width = Math.round(VW * scale); cv.height = Math.round(VH * scale); render(); }
+  window.addEventListener('resize', resize);
+
+  loadScene('move');
+  resize();
+  let visible = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(cv);
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.max(0, Math.min(0.033, (now - last) / 1000)); last = now;
+    if (visible) { update(dt); render(); }
+    requestAnimationFrame(frame);
+  }
+  window.__walk = { step(dt) { update(dt); render(); }, get s() { return { scene: sceneKey, step, x: house.x, y: house.y, clear: house.clear, swim: house.swimming }; }, go(k) { loadScene(k); } };
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
