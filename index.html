@@ -131,6 +131,12 @@
   @keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
   .neo .badge { background: #96ecff; color: #2a1450; z-index: 2; }
   .prod .pic.neo-pic svg { width: 50%; margin-top: 26px; }
+  .walk-pic { background: #e3ffe9; background-image: radial-gradient(#9ef0b8 3px, transparent 3.5px); background-size: 22px 22px; }
+  .walk .badge { background: #3ccf7a; color: #2a1450; z-index: 2; }
+  .prod .pic.walk-pic svg { width: 54%; margin-top: 26px; animation: floaty 1.6s ease-in-out infinite; }
+  .walk-pic .wl { transform-box: fill-box; transform-origin: 50% 0; animation: wstep .4s ease-in-out infinite alternate; }
+  .walk-pic .wl.b { animation-delay: .4s; }
+  @keyframes wstep { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
   .soon { opacity: .9; }
   .soon .pic { background: repeating-linear-gradient(45deg, #e9e0ff, #e9e0ff 16px, #d8c4ff 16px, #d8c4ff 32px); }
   .soon .q { font-family: "Bungee", sans-serif; font-size: 96px; color: var(--purple); text-shadow: 4px 4px 0 var(--ink); animation: wiggle 2s ease-in-out infinite; }
@@ -180,6 +186,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="now.html">Now Vacuum ⚡</a></li>
       <li><a href="vac-neo.html">Vac Neo ❄️</a></li>
+      <li><a href="walkhouse.html">Walkhouse 🏠</a></li>
     </ul>
   </nav>
 </header>
@@ -214,7 +221,7 @@
   <section id="products">
     <div class="wrap">
       <h2 class="sec-title">Our <span class="hl">robots</span></h2>
-      <p class="sec-sub">Two robots so far! One we built in a garage, and one we built with our friends at Oddly, Inc. in a building bigger than Santa Barbara.</p>
+      <p class="sec-sub">Three robots so far! One we built in a garage, one we built with our friends at Oddly, Inc. in a building bigger than Santa Barbara, and one is a whole house with legs.</p>
       <div class="products">
         <a class="prod" href="now.html">
           <div class="pic now-pic">
@@ -266,14 +273,29 @@
             <span class="go">Pssht! See it →</span>
           </div>
         </a>
-        <div class="prod soon">
-          <div class="pic"><span class="q" aria-hidden="true">?!</span></div>
-          <div class="body">
-            <h3>Top Secret Robot #3</h3>
-            <p>Even more secret than #2. It might also be fast. (It will be fast.)</p>
-            <span class="go" style="color:var(--muted)">Coming later-ish</span>
+        <a class="prod walk" href="walkhouse.html">
+          <div class="pic walk-pic">
+            <span class="badge">SECRET #3 REVEALED</span>
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <g stroke="#2a1450" stroke-width="9" stroke-linecap="round" fill="none">
+                <path class="wl a" d="M64 128 L48 152 L58 186"/><path class="wl b" d="M100 128 L110 152 L100 186"/><path class="wl a" d="M136 128 L154 152 L142 186"/>
+              </g>
+              <g fill="#2ee6d6" stroke="#2a1450" stroke-width="3"><ellipse cx="58" cy="188" rx="11" ry="5"/><ellipse cx="100" cy="188" rx="11" ry="5"/><ellipse cx="142" cy="188" rx="11" ry="5"/></g>
+              <rect x="40" y="116" width="120" height="16" rx="6" fill="#4b2a85" stroke="#2a1450" stroke-width="4"/>
+              <rect x="52" y="64" width="96" height="52" fill="#ffd23f" stroke="#2a1450" stroke-width="5"/>
+              <path d="M38 68 L100 22 L162 68 Z" fill="#ff3d8b" stroke="#2a1450" stroke-width="5" stroke-linejoin="round"/>
+              <g font-family="Bungee, sans-serif" font-size="22" text-anchor="middle"><text x="102" y="60" fill="#2a1450">L</text><text x="100" y="58" fill="#fff">L</text></g>
+              <rect x="90" y="86" width="20" height="30" rx="3" fill="#2ee6d6" stroke="#2a1450" stroke-width="4"/>
+              <circle cx="72" cy="86" r="11" fill="#fff" stroke="#2a1450" stroke-width="4"/><circle cx="74" cy="88" r="5" fill="#2a1450"/>
+              <circle cx="128" cy="86" r="11" fill="#fff" stroke="#2a1450" stroke-width="4"/><circle cx="130" cy="88" r="5" fill="#2a1450"/>
+            </svg>
           </div>
-        </div>
+          <div class="body">
+            <h3>Walkhouse</h3>
+            <p>A whole house with six robot legs! It stands up in floods, walks away from fires, swims, climbs mountains, and dances.</p>
+            <span class="go">Stomp stomp! See it →</span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
@@ -287,7 +309,7 @@
         <p>Leema lives at <b>leema.oddly-inc.com</b>, right next door to our friends at Oddly.</p>
       </div>
       <div class="facts">
-        <div class="fact"><b>2</b><span>robots invented</span></div>
+        <div class="fact"><b>3</b><span>robots invented</span></div>
         <div class="fact"><b>47 mph</b><span>fastest vacuum (we checked)</span></div>
         <div class="fact"><b>0</b><span>stairs we can't fly up</span></div>
         <div class="fact"><b>∞</b><span>socks eaten</span></div>
